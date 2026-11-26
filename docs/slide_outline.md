@@ -1,51 +1,53 @@
 # Final evaluation speaker outline
 
-Use presentation/Final_Evaluation.pptx. Open Run Demo.cmd before the talk, or use the embedded offline replay.
+Use presentation/Final_Evaluation.pptx (13 slides, speaker notes on every slide).
+Open Run Demo.cmd before the talk, or use the offline replay. Earlier milestone
+decks are in presentation/milestones/.
 
-## 1. The research question
+## 1. The problem (slides 1–2)
 
-- Which service received the fault injection?
-- Several services can show symptoms.
-- Use the known fault time and first minute of telemetry.
+- When one service gets a fault, its callers slow down too.
+- Real example: checkout scored 171.58, the injected product catalog only 14.99.
+- Question: given the fault start time, which service should an engineer inspect first?
 
-## 2. A misleading symptom
+## 2. Task and data (slides 3–4)
 
-- Product catalog received packet loss in the worked Online Boutique example.
-- In the full recording its strongest standardized shift was 14.99.
-- Checkout reached 171.58. A large shift can point away from the injected root.
+- Input: per-service metrics plus the known fault time. Output: every service ranked.
+- AC@k: is the true root in the top k? AC@1 is the main score.
+- RCAEval RE1: Online Boutique, Sock Shop, Train Ticket, 125 incidents each, five fault types.
 
-## 3. How the model ranks services
+## 3. Method (slides 5–6)
 
-- Split each incident's telemetry at the supplied injection time.
-- Calculate six features for each of eight metric types per service.
-- Average the 300 trees' scores and sort the candidates.
+- Split at the fault time: all history before, first 60 seconds after.
+- Six features for each of eight metric types, 48 per service. Names never reach the model.
+- Worked example: a CPU shift of 436.44 standard deviations becomes a signed log shift of 6.08.
 
-## 4. How the model was tested
+## 4. Training and evaluation design (slides 7–8)
 
-- Group Online Boutique scenarios so repeats stay together.
-- Fit the transfer model on 123 usable Online Boutique incidents.
-- Use Sock Shop as the earlier comparison and Train Ticket as the reserved 125-case final test.
+- 123 roots among 1,649 service rows, so balanced class weights and ranking metrics.
+- Five grouped folds keep the repeats of each service and fault pair together.
+- Train Ticket protocol written before its download; scored once.
 
-## 5. Final ranking results
+## 5. Shortcut check (slide 9)
 
-- Forest, top-three MAD and z-score gave 92, 83 and 80 first-place hits.
-- Forest and z-score tied at 113 top-three hits.
-- The paired scenario interval for forest minus top-three MAD spans zero.
+- Availability flags alone reach 27.6% AC@1; behaviour features alone reach 92.7%.
+- Holding out each root service in turn still gives 93.5%.
+- The most used features are CPU, memory and tail-latency changes.
 
-## 6. Differences between faults
+## 6. Final test (slides 10–11)
 
-- Memory contributed 25/25 hits and CPU 24/25.
-- Disk contributed 20/25, network delay 13/25, packet loss 10/25.
-- Co-occurring symptoms are a plausible challenge. The recordings alone cannot establish their causal paths.
+- Train Ticket: forest 92/125 first, top-three MAD 83, z-score 80.
+- Forest and z-score tie at 113 in the top three. The paired interval spans zero.
+- 27 of 33 forest misses were network delay or packet loss.
 
-## 7. Live demonstration
+## 7. Explanations and live demo (slide 12)
 
-- Start with incident 001. Inspect the CPU contribution and reveal the root.
-- Repeat for 008. The forest follows a misleading CPU change and the median rule succeeds.
-- Let the audience choose another case from all 125 recordings.
+- Incident 001: CPU splits add 0.264; the forest is right and MAD puts the root fifth.
+- Incident 008: food-service CPU misleads the forest; MAD finds auth-service.
+- Run Demo.cmd and let the examiner choose another incident.
 
-## 8. What the result supports
+## 8. Conclusion and limitations (slide 13)
 
-- A first-minute shortlist of three contained the root in 113/125 Train Ticket cases.
-- The experiment assumes the fault start time and one injected service.
-- Testing alert timing on new data would address the next operational question.
+- 113/125 Train Ticket roots were in the forest's first three suggestions.
+- Known start time, one root per incident, one benchmark, 25 scenarios.
+- Next: start from alert time and add the service call graph for network faults.

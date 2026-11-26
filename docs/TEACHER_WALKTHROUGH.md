@@ -4,7 +4,10 @@
 
 Open **presentation/Final_Evaluation.pptx** and **Run Demo.cmd**. For a laptop
 without Python, open **presentation/Offline_Demo.html**. The offline file
-replays verified results. The launcher calculates the scores from raw data.
+replays verified results. The launcher opens the website at `http://127.0.0.1:8765/`.
+Start **Live shop lab → CPU stress · Catalog → Run fault drill** to show how the
+model ranks a real running application. Allow about 75 seconds for the baseline and
+first-minute observations. Select **Benchmark recordings** for cases 001 and 008.
 
 **Opening, 30 seconds.** “If one microservice slows down, several others may
 show symptoms. We ask which service an engineer should inspect first. Given a
@@ -12,14 +15,14 @@ known start time, we compare each candidate's normal history with its first
 minute after injection. Our model learned on one application, then faced 64
 candidates per incident on a completely held-out application.”
 
-**Method, 60 seconds.** Use slide 3. Each metric supplies six numbers. With
+**Method, 60 seconds.** Use slides 5–7. Each metric supplies six numbers. With
 eight metric types that gives 48 features per service. During training only
 the injected service gets label 1. The forest combines threshold decisions
 across features and ranks each incident's candidate services. Service names
 are used to display the answer. They never enter the forest. Compare with the
 mean of the largest three median-based anomaly scores per service.
 
-**Evidence, 45 seconds.** Use slides 4–6. On Train Ticket the forest ranked
+**Evidence, 45 seconds.** Use slides 10–11. On Train Ticket the forest ranked
 92/125 roots first. MAD ranked 83 first. The forest and z-score each reached
 113/125 at top three. Repeats of the same injected service and fault are related.
 Our scenario-level interval for the forest-minus-MAD advantage spans zero.
@@ -163,5 +166,5 @@ The service score averages its three largest usable metric scores. See the
 - **What was tested next?** The final evaluation above used the reserved Train
   Ticket recordings. Alert-driven fault detection remains an open question.
 
-[Project plan](PROJECT_PLAN.md) · [Eight-slide outline](slide_outline.md) ·
+[Project plan](PROJECT_PLAN.md) · [Speaker outline](slide_outline.md) ·
 [Executed Random Forest notebook](../notebooks/03_supervised.ipynb)

@@ -12,15 +12,22 @@ Open the [final report](submission/Final_ML_Report.pdf), [editable Word report](
 [final slide deck](presentation/Final_Evaluation.pptx), [offline demo](presentation/Offline_Demo.html)
 or [viva walkthrough](docs/TEACHER_WALKTHROUGH.md).
 
-- Double-click **Run Demo.cmd** at the project root for live predictions. The
-  program loads the saved model and recomputes scores from the selected raw recording.
-  It opens a local browser tab. Close its terminal to stop it.
+- Double-click **Run Demo.cmd** at the project root and open `http://127.0.0.1:8765/`.
+  Under **Live shop lab**, run a fault drill. Checkout, Catalog, and Inventory
+  run as separate local HTTP services. After 12 healthy readings, the lab applies
+  CPU stress to the selected dependency and measures the first minute. The saved
+  forest ranks the services from those measurements. This controlled drill uses the
+  known time of injection. It demonstrates live inference on a small application.
+- **Benchmark recordings** ranks the reserved Train Ticket cases. **Analyze your
+  telemetry** accepts a compatible CSV or Parquet and a known start time. The
+  live lab and uploads require the fitted model. Benchmark recordings also require
+  the Train Ticket files. Close the demo terminal to stop the server.
 - On another computer, open **presentation/Offline_Demo.html** in any modern
   browser. All 125 verified predictions and the plotted signals are embedded.
 - Rehearse **001** (forest correct, MAD misses) and **008** (forest misses,
   MAD correct). Reveal the annotation after examining the ranking and CPU trace.
 - The teacher walkthrough is in **docs/TEACHER_WALKTHROUGH.md**. The earlier
-  PowerPoints and notebooks document prior milestones. Use **Final_Evaluation.pptx**
+  PowerPoints (presentation/milestones/) and notebooks document prior milestones. Use **Final_Evaluation.pptx**
   for the final talk.
 
 ### Reproduce the final result
@@ -291,7 +298,7 @@ model-produced rank. No timestamp correction was guessed.
   [baseline](results/02_baseline.html). These include executed outputs.
 - [03_supervised.ipynb](notebooks/03_supervised.ipynb): 48 features, grouped splits, trained Random Forest, comparisons and failures. [Rendered copy](results/03_supervised.html).
 - [04_robustness.ipynb](notebooks/04_robustness.ipynb): fixed feature ablations, root-service holdout, all scores and failures. [Rendered copy](results/04_robustness.html).
-- [Eight-slide outline](docs/slide_outline.md), [related work](docs/related_work.md),
+- [Speaker outline](docs/slide_outline.md), [related work](docs/related_work.md),
   and [execution record](results/notebook_execution.json).
 
 To edit interactively using the project environment:

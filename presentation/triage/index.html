@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rank microservices to investigate using the first minute of incident telemetry.">
+  <meta name="theme-color" content="#162c23">
+  <title>Incident Triage | Microservice Root Cause Localization</title>
+  <link rel="stylesheet" href="/assets/workspace.css">
+  <script src="/assets/workspace.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Incident Triage</a>
+      <nav aria-label="Main navigation"><a href="#workspace">Workspace</a><a href="#method">Method</a><a href="#evaluation">Evaluation</a></nav>
+      <span class="course">UML501 <span>·</span> Machine Learning Lab</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="shell">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <h1 id="title">Find the service to investigate first.</h1>
+          <p>Run a fault drill on a small shop and use its first minute of incident telemetry to build an investigation shortlist.</p>
+          <a class="primary hero-action" href="#workspace">Open the live lab <span aria-hidden="true">↘</span></a>
+        </div>
+        <figure class="scenario">
+          <figcaption><span>Why triage matters</span><span>RCAEval / Online Boutique</span></figcaption>
+          <div class="diagram">
+            <div class="node symptom"><span class="node-label">Strongest symptom</span><strong>Checkout</strong><div><b>171.58</b><span>p90 latency shift</span></div></div>
+            <div class="connection" aria-label="Checkout calls Product Catalog"><span>calls</span><span class="arrow" aria-hidden="true">→</span></div>
+            <div class="node source"><span class="node-label">Injected fault</span><strong>Product Catalog</strong><div><b>14.99</b><span>p50 latency shift</span></div></div>
+          </div>
+          <p>Packet loss was injected into Product Catalog. The largest standardized shift pointed to Checkout.</p>
+        </figure>
+      </section>
+
+      <section id="workspace" class="workspace" aria-labelledby="workspace-title">
+        <div class="section-heading"><div><h2 id="workspace-title">Investigation workspace</h2><p>Run the shop, inspect a benchmark incident, or bring your own telemetry.</p></div><span class="window-label"><span aria-hidden="true">◷</span> First 60 seconds</span></div>
+        <div class="input-panel">
+          <div class="mode-switch" role="group" aria-label="Recording source">
+            <button type="button" id="live-mode" aria-pressed="true">Live shop lab</button>
+            <button type="button" id="benchmark-mode" aria-pressed="false">Benchmark recordings</button>
+            <button type="button" id="upload-mode" aria-pressed="false">Analyze your telemetry</button>
+          </div>
+          <div id="live-panel" class="live-panel">
+            <div class="live-main">
+              <div class="live-title"><h3>Checkout dependency drill</h3><p>Checkout requests product details from Catalog and stock from Inventory. Put one dependency under CPU stress and see what the model finds.</p></div>
+              <form class="controls drill-controls" id="drill">
+                <label class="field"><span>Fault to inject</span><select id="target"><option value="catalog">CPU stress · Catalog</option><option value="inventory">CPU stress · Inventory</option></select></label>
+                <button type="submit" id="start-drill" class="primary">Run fault drill <span aria-hidden="true">→</span></button>
+                <button type="button" id="stop-drill" class="secondary" hidden>Stop drill</button>
+              </form>
+              <div class="run-progress" id="run-progress" hidden><div><strong id="phase-label"></strong><span id="phase-clock"></span></div><progress id="progress" value="0" max="60" aria-labelledby="phase-label"></progress></div>
+              <button type="button" id="download-telemetry" class="text-button" hidden>Download measured telemetry ↓</button>
+            </div>
+            <div class="live-readings" aria-label="Latest measured application activity">
+              <div class="reading-heading"><span>Shop telemetry</span><span id="run-state">Ready</span></div>
+              <div class="reading-table"><div><span>Service</span><span>CPU / one core</span></div><div><strong>Checkout</strong><output id="checkout-cpu">—</output></div><div><strong>Catalog</strong><output id="catalog-cpu">—</output></div><div><strong>Inventory</strong><output id="inventory-cpu">—</output></div></div>
+              <p id="checkout-event">Actual checkout requests and process measurements appear during the drill.</p>
+            </div>
+          </div>
+          <div id="benchmark-panel" class="controls" hidden>
+            <label class="field recording-field"><span>Train Ticket recording</span><select id="recording" disabled><option>Loading…</option></select></label>
+            <div class="quick-cases" aria-label="Suggested recordings"><button type="button" id="success-case" class="subtle" disabled>001 · CPU example</button><button type="button" id="failure-case" class="subtle" disabled>008 · Model miss</button></div>
+          </div>
+          <div id="upload-panel" hidden>
+            <form id="upload" class="controls upload-controls">
+              <label class="field file-field"><span>Telemetry file</span><input type="file" id="file" accept=".csv,.parquet" required></label>
+              <label class="field timestamp-field"><span>Incident start (Unix seconds)</span><input type="text" id="timestamp" inputmode="numeric" placeholder="e.g. 1693187418" pattern="[0-9]{1,10}" required></label>
+              <button type="submit" class="primary" id="run-analysis">Rank services <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="upload-help"><p>CSV or Parquet, up to 12 MB. Include a <code>time</code> column and named measurements such as <code>checkout_cpu</code>. The time range needs pre-fault history and the first minute after the incident starts.</p><div id="sample-tools" hidden><a href="/api/sample" download>Download sample recording</a><button type="button" id="sample-time" class="text-button">Use sample start time</button></div></div>
+          </div>
+        </div>
+
+        <p class="status" id="status" role="status">Loading the investigation workspace…</p>
+        <div class="reveal-line" id="reveal-line" hidden><button type="button" id="reveal" class="secondary">Reveal injected service</button><div id="truth" class="truth" role="status" hidden></div></div>
+
+        <div id="result" class="result" hidden>
+          <section class="panel ranking-panel" aria-labelledby="ranking-title">
+            <div class="panel-heading"><div><h3 id="ranking-title">Investigation order</h3><p id="ranking-note">Inspect one of the first five to see its evidence.</p></div><button type="button" class="secondary export" id="export">Download CSV <span aria-hidden="true">↓</span></button></div>
+            <div class="table-wrap"><table><thead><tr><th scope="col">Rank</th><th scope="col">Candidate service</th><th scope="col">Forest score</th><th scope="col">MAD rank</th></tr></thead><tbody id="ranking"></tbody></table></div>
+            <button type="button" id="show-all" class="text-button all-candidates" aria-expanded="false">Show all candidates</button>
+            <p class="table-note" id="baseline-note">MAD compares median changes. A smaller rank is higher priority.</p>
+          </section>
+
+          <section class="panel evidence-panel" aria-labelledby="evidence-title">
+            <div class="panel-heading evidence-heading"><div><h3 id="evidence-title">Service evidence</h3><p id="selected-service"></p></div><label class="metric-label" for="metric"><span class="sr-only">Telemetry metric</span><select id="metric"></select></label></div>
+            <div id="trace">
+              <div class="means"><div><span>Mean before</span><strong id="before-mean"></strong></div><span aria-hidden="true">→</span><div><span>First-minute mean</span><strong id="after-mean"></strong></div></div>
+              <canvas id="chart" aria-label="Selected metric around the incident start" role="img"></canvas>
+              <p class="chart-note">Recorded units. The chart shows the last minute before the start. The model uses all available pre-fault readings.</p>
+            </div>
+            <p class="chart-note" id="missing-signal" hidden>This candidate has no usable trace for the model’s metric types.</p>
+            <div class="effect-section"><h4>What moved the score</h4><p id="equation"></p><ul id="effects" class="effects"></ul></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="method" class="method" aria-labelledby="method-title">
+        <div class="section-heading"><div><h2 id="method-title">How the shortlist is made</h2><p>For an engineer with a known incident start and recorded service metrics.</p></div></div>
+        <ol class="method-steps">
+          <li><span class="step-number" aria-hidden="true">01</span><h3>Compare two windows</h3><p>Use the available history before the supplied start time and the first minute after it.</p></li>
+          <li><span class="step-number" aria-hidden="true">02</span><h3>Describe each service</h3><p>Turn eight metric types into 48 numbers describing changes in level, variability, and availability.</p></li>
+          <li><span class="step-number" aria-hidden="true">03</span><h3>Score and verify</h3><p>Average 300 decision-tree scores, compare against a median-based rule, and inspect the traces before acting.</p></li>
+        </ol>
+        <p class="method-note"><strong>Live lab.</strong> Three local processes serve real HTTP requests and record CPU, request counts, latency, and errors. The drill records when it injects the fault. The saved model scores the measured data, with the target available separately for verification.</p>
+      </section>
+
+      <section id="evaluation" class="evaluation" aria-labelledby="evaluation-title">
+        <div class="evaluation-copy"><h2 id="evaluation-title">What held up on a different application</h2><p>Trained on 123 usable Online Boutique recordings. Final test on 125 reserved Train Ticket recordings with 64 candidates each.</p><div class="finding"><strong>113<span> / 125</span></strong><span>roots in the forest’s first three suggestions</span></div></div>
+        <div class="evaluation-data"><table><caption class="sr-only">Train Ticket localization results</caption><thead><tr><th scope="col">Method</th><th scope="col">Top 1</th><th scope="col">Top 3</th><th scope="col">Top 5</th></tr></thead><tbody><tr><th scope="row">Random Forest</th><td>92</td><td>113</td><td>118</td></tr><tr><th scope="row">Top-three MAD</th><td>83</td><td>107</td><td>115</td></tr><tr><th scope="row">Nonconstant z-score</th><td>80</td><td>113</td><td>120</td></tr><tr><th scope="row">MAD maximum</th><td>78</td><td>106</td><td>115</td></tr></tbody></table><p>The forest led by nine first-place hits over top-three MAD. The scenario-level uncertainty interval includes zero. Network faults accounted for 27 of its 33 first-place misses.</p></div>
+        <div class="evaluation-foot"><p>The evaluation assumes a supplied start time, usable history, and one injected root per incident.</p><a href="/report" target="_blank" rel="noopener">Read the project report <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="shell"><span>Shreyas Sharma &amp; Ronit Khanna · Thapar Institute of Engineering &amp; Technology</span><nav aria-label="Project resources"><a href="https://arxiv.org/abs/2412.17015" target="_blank" rel="noopener">RCAEval paper</a><a href="/replay">Offline replay</a></nav></div></footer>
+</body>
+</html>

@@ -12,15 +12,19 @@ Open the [final report](../submission/Final_ML_Report.pdf), [editable Word repor
 [final slide deck](../presentation/Final_Evaluation.pptx), [offline demo](../presentation/Offline_Demo.html)
 or [viva walkthrough](../docs/TEACHER_WALKTHROUGH.md).
 
-- Double-click **Run Demo.cmd** at the project root for live predictions. The
-  program loads the saved model and recomputes scores from the selected raw recording.
-  It opens a local browser tab. Close its terminal to stop it.
+- Double-click **Run Demo.cmd** at the project root to open the local website.
+  Select **Live shop lab → CPU stress · Catalog → Run fault drill** to start the
+  three HTTP services, collect a healthy baseline, and measure the first minute
+  after the fault. The saved forest ranks the services from measured telemetry.
+- **Benchmark recordings** scores the Train Ticket cases. **Analyze your telemetry**
+  accepts a compatible CSV or Parquet and a known start time. Close the terminal
+  to stop the server.
 - On another computer, open **presentation/Offline_Demo.html** in any modern
   browser. All 125 verified predictions and the plotted signals are embedded.
 - Rehearse **001** (forest correct, MAD misses) and **008** (forest misses,
   MAD correct). Reveal the annotation after examining the ranking and CPU trace.
 - The teacher walkthrough is in **docs/TEACHER_WALKTHROUGH.md**. The earlier
-  PowerPoints and notebooks document prior milestones. Use **Final_Evaluation.pptx**
+  PowerPoints (presentation/milestones/) and notebooks document prior milestones. Use **Final_Evaluation.pptx**
   for the final talk.
 
 ### Reproduce the final result
