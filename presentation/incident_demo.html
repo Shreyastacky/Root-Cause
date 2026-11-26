@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Root Cause Localization in Microservices</title>
+<style>
+:root{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#182c31;background:#f4f5ef;--teal:#0b675e;--muted:#4e6363;--line:#cdd6cc}
+*{box-sizing:border-box}body{margin:0}header{border-bottom:1px solid var(--line);background:#173c3a;color:white}
+header div,main{max-width:1140px;margin:auto;padding:20px 32px}header div{display:flex;justify-content:space-between;align-items:center}header span{color:#cbded7;font-size:.9rem}
+h1{font:clamp(2rem,5vw,3.8rem)/1.08 Georgia,serif;margin:24px 0 12px;letter-spacing:-.04em}
+h2{font:1.5rem Georgia,serif;margin:0 0 10px}h3{font-size:1rem;margin:22px 0 4px}
+.intro{max-width:740px;color:var(--muted)}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-block:1px solid var(--line);padding:15px 0;margin:22px 0}
+select,button{font:inherit;padding:7px 12px;border:1px solid #a3b6ad;border-radius:5px;background:white;color:#173c3a}button{cursor:pointer;background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.55;cursor:wait}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}article{border:1px solid var(--line);background:white;padding:22px;border-radius:9px}p{margin:.35rem 0 .9rem}.small,small{font-size:.9rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid #e1e7e1}th{color:var(--muted);font-size:.82rem}
+td:last-child,th:last-child{text-align:right}td{overflow-wrap:anywhere}canvas{width:100%;height:175px;display:block}details{margin-top:10px}summary{cursor:pointer;color:var(--teal)}#truth{border-left:4px solid var(--teal);padding:8px 14px;background:#e2eee7}
+[hidden]{display:none!important}.trace{display:flex;align-items:center;justify-content:space-between;gap:12px}#status{color:var(--muted)}@media(max-width:720px){.grid{grid-template-columns:1fr}header div,main{padding:14px 16px}header span{display:none}article{padding:15px}}
+</style>
+<header><div><strong>Root Cause Localization in Microservices</strong><span>RCAEval &nbsp; / &nbsp; Train Ticket</span></div></header>
+<main><h1>Investigate an incident</h1><p class="intro">The fault start time is known. A forest trained on Online Boutique reads the first minute of Train Ticket telemetry and ranks the services to investigate.</p>
+<div class="controls"><label for="case">Recording</label><select id="case"></select><button id="reveal" disabled>Reveal injected service</button><span id="status" role="status">Loading recordings…</span></div>
+<p id="truth" role="status" hidden></p>
+<section id="results" hidden><div class="grid">
+<article><h2>Investigation order</h2><p class="small">Higher forest scores put a service earlier in the list.</p><table><thead><tr><th>Rank</th><th>Service</th><th>Forest score</th></tr></thead><tbody id="ranking"></tbody></table><details><summary>Remaining candidates</summary><ol id="remaining" start="6"></ol></details><h3>Median-based comparison</h3><p id="mad" class="small"></p></article>
+<article><h2>Why this service ranked first</h2><p class="small">Each tree changes its score as it follows feature thresholds. These changes are averaged over 300 trees and added up by metric.</p><table><thead><tr><th>Metric</th><th>Change in forest score</th></tr></thead><tbody id="effects"></tbody></table><p id="equation" class="small"></p></article></div>
+<article><div class="trace"><h2 id="traceTitle">Measured signal</h2><select aria-label="Metric to plot" id="signal"></select></div><p id="means" class="small"></p><canvas id="plot" aria-label="Raw metric around fault start"></canvas><small>Time in seconds relative to injection. The forest uses all available pre-fault history. The chart shows its last minute.</small></article></section></main>
+<!--REPLAY-->
+<script>
+const el = id => document.getElementById(id);
+const replay = el('replay') ? JSON.parse(el('replay').textContent) : null;
+if(replay) document.querySelector('header span').textContent='Train Ticket  /  Offline replay of verified predictions';
+let current, revision = 0;
+function row(parent, values) {
+  const tr = parent.insertRow();
+  for (const value of values) tr.insertCell().textContent = value;
+}
+function draw() {
+  const metric = el('signal').value, signal = current?.signals?.[metric];
+  if (!signal) return;
+  el('means').textContent = 'Mean before injection: ' + signal.before.toPrecision(4) + '   ·   Mean in the first minute: ' + signal.after.toPrecision(4) + '   ·   Recorded units';
+  const canvas = el('plot'), w=canvas.clientWidth, h=175, d=window.devicePixelRatio||1;
+  canvas.width=w*d;canvas.height=h*d;const ctx=canvas.getContext('2d');ctx.scale(d,d);
+  const points=signal.points.filter(p=>p[1]!==null), low=Math.min(...points.map(p=>p[1])), high=Math.max(...points.map(p=>p[1]));
+  const x=t=>58+(t+60)/120*(w-76), y=v=>high===low?78:12+(high-v)/(high-low)*120;
+  ctx.font='12px Segoe UI';ctx.fillStyle='#43565a';ctx.strokeStyle='#cdd6cc';
+  for(const t of [-60,0,60]){ctx.beginPath();ctx.moveTo(x(t),8);ctx.lineTo(x(t),138);ctx.stroke();ctx.fillText(t===0?'0 · fault':String(t),x(t)-13,158)}
+  ctx.fillText(high.toPrecision(3),0,17);if(high!==low)ctx.fillText(low.toPrecision(3),0,133);
+  ctx.strokeStyle='#0b675e';ctx.lineWidth=2;ctx.beginPath();let connected=false;
+  for(const [t,v] of signal.points){if(v===null){connected=false;continue}if(connected)ctx.lineTo(x(t),y(v));else ctx.moveTo(x(t),y(v));connected=true}ctx.stroke();
+}
+async function choose() {
+  const request=++revision; current=null;el('results').hidden=true;el('truth').hidden=true;
+  el('reveal').disabled=true;el('reveal').textContent='Reveal injected service';el('status').textContent='Scoring raw telemetry…';
+  try{
+    let data;
+    if(replay) data=replay[Number(el('case').value)-1];
+    else {const response=await fetch('/incident/'+el('case').value); if(!response.ok)throw new Error(); data=await response.json()}
+    if(request!==revision)return; current=data;el('reveal').disabled=false;
+    if(data.status!=='ok'){el('status').textContent='Unusable recording: '+data.status;return}
+    el('status').textContent=data.ranking.length+' candidates · '+data.pre_rows+' pre-fault readings · '+data.post_rows+' first-minute readings';
+    el('ranking').replaceChildren();data.ranking.slice(0,5).forEach(([s,v],i)=>row(el('ranking'),[i+1,s,v.toFixed(3)]));
+    el('remaining').replaceChildren();for(const [s,v] of data.ranking.slice(5)){let li=document.createElement('li');li.textContent=s+'  ('+v.toFixed(3)+')';el('remaining').append(li)}
+    el('mad').textContent=data.mad.slice(0,3).map((s,i)=>(i+1)+'. '+s).join('   ·   ') || 'No usable metric.';
+    el('effects').replaceChildren();let total=0;for(const [name,v] of Object.entries(data.effects).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))){row(el('effects'),[name,(v>=0?'+':'')+v.toFixed(4)]);total+=v}
+    el('equation').textContent='Starting score '+data.base.toFixed(3)+' plus net change '+total.toFixed(3)+' = '+data.ranking[0][1].toFixed(3)+' (rounded).';
+    el('traceTitle').textContent='Telemetry from '+data.ranking[0][0];el('signal').replaceChildren();
+    Object.keys(data.signals).forEach(s=>el('signal').add(new Option(s,s)));el('results').hidden=false;draw();
+  }catch{if(request===revision)el('status').textContent='Could not score this recording. Check the demo terminal and try another recording.'}
+}
+el('reveal').onclick=()=>{const i=current.ranking?.findIndex(x=>x[0]===current.root)??-1;el('truth').textContent='Injected service: '+current.root+'   ·   Fault: '+current.fault+'   ·   '+(i<0?'Unranked':'Forest rank '+(i+1))+'   ·   '+current.id;el('truth').hidden=false;el('reveal').disabled=true};
+el('case').onchange=choose;el('signal').onchange=draw;window.addEventListener('resize',draw);
+const count = replay ? Promise.resolve(replay.length) : fetch('/count').then(r=>r.json());
+count.then(n=>{for(let i=1;i<=n;i++)el('case').add(new Option('Incident '+String(i).padStart(3,'0'),i));choose()}).catch(()=>el('status').textContent='Start the local demo using Run Demo.cmd.');
+</script></html>

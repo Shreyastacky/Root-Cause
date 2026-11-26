@@ -1,0 +1,14 @@
+{
+  "both_first": 69,
+  "forest_only": 23,
+  "mad_only": 14,
+  "neither_first": 19,
+  "difference": 0.07199999999999995,
+  "n_equal_size_scenarios": 25,
+  "scenario_bootstrap_95_percentile": [
+    -0.064,
+    0.20000000000000004
+  ],
+  "resamples": 10000,
+  "seed": 42
+}

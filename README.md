@@ -1,15 +1,61 @@
-# Root cause localization for microservice failures
+# Root Cause Localization in Microservices
 
-Given measurements collected during an incident, rank the service/candidate
-most likely to be the annotated root cause. This university progress-review
-project establishes a reproducible dataset audit and **two evaluated heuristic
-baselines**, plus a **supervised Random Forest evaluated with scenario-grouped cross-validation**. A temporal encoder and graph neural network remain future work.
+Given the known start of a fault, rank services using the next 60 seconds of
+telemetry. A Random Forest trained on 123 Online Boutique incidents ranked the
+injected service **first in 92/125** reserved Train Ticket cases and **in the
+top three in 113/125**. Each test case had 64 candidates. A median-based rule
+got 83 first-place hits. Nonconstant z-score tied the forest at top three.
 
-## Current progress
+## Final evaluation
+
+Open the [final report](submission/Final_ML_Report.pdf), [editable Word report](submission/Final_ML_Report.docx),
+[final slide deck](presentation/Final_Evaluation.pptx), [offline demo](presentation/Offline_Demo.html)
+or [viva walkthrough](docs/TEACHER_WALKTHROUGH.md).
+
+- Double-click **Run Demo.cmd** at the project root for live predictions. The
+  program loads the saved model and recomputes scores from the selected raw recording.
+  It opens a local browser tab. Close its terminal to stop it.
+- On another computer, open **presentation/Offline_Demo.html** in any modern
+  browser. All 125 verified predictions and the plotted signals are embedded.
+- Rehearse **001** (forest correct, MAD misses) and **008** (forest misses,
+  MAD correct). Reveal the annotation after examining the ranking and CPU trace.
+- The teacher walkthrough is in **docs/TEACHER_WALKTHROUGH.md**. The earlier
+  PowerPoints and notebooks document prior milestones. Use **Final_Evaluation.pptx**
+  for the final talk.
+
+### Reproduce the final result
+
+From the project root in Windows PowerShell, use Python 3.11 and the environment
+shown below. If you already have the local environment, skip the first two lines.
+The full submission ZIP includes the three metric datasets. The two download
+commands are needed only if the corresponding raw data are missing.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m rca.download --subset RE1-OB
+.\.venv\Scripts\python.exe -m rca.download --subset RE1-TT
+.\.venv\Scripts\python.exe -m rca.final
+.\.venv\Scripts\python.exe scripts/verify_final.py
+.\.venv\Scripts\python.exe scripts/analyze_final.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The fixed protocol is in **docs/FINAL_PROTOCOL.md**. Case rankings, data hashes,
+paired comparisons, summary tables, figures and the fitted forest are in
+**results/final/**. The procedure below records the earlier development studies.
+
+To score an unlabeled file, run `python -m rca.predict metrics.parquet --start TIMESTAMP`
+in the project environment, replacing TIMESTAMP with the known Unix start time.
+The file needs a numeric time column and RCAEval-format service_metric columns.
+The predictor reads no benchmark index or root annotation.
+
+
+## Earlier milestone results
 
 - Downloaded **125 RE1-OB (Online Boutique) cases**, with 25 cases per
-  fault type. Only this subset's metrics and injection times were downloaded.
-- Downloaded data/index files: **31,866,704 bytes**
+  fault type, for the original experiments.
+- RE1-OB data/index files: **31,866,704 bytes**
   (31.87 MB), excluding downloader cache metadata.
 - **123 cases are evaluable**; two supplied recordings have
   invalid before/after windows. Their timestamps and raw files remain unchanged.
@@ -103,6 +149,35 @@ and [executed notebook](notebooks/04_robustness.ipynb) ([HTML](results/04_robust
 
 ![Robustness audit](results/robustness/fig_robustness.png)
 
+## Observation windows and Sock Shop transfer
+
+- On **123 evaluable Online Boutique cases**, the Random Forest reached
+  **91.87% AC@1** with 60 seconds of post-injection telemetry, **95.12%** at
+  180 seconds, **91.06%** at 300 seconds, and **91.87%** with the full record.
+  The forest was refitted with the same grouped folds at each cutoff.
+- On **125 Sock Shop cases**, the forest trained only on Online Boutique
+  reached **92.80% AC@1** and **100% AC@3** with full recordings. Median/MAD
+  with top-three metric aggregation reached **88.80% AC@1**, and the
+  nonconstant z-score reached **84.80%**.
+- **Train Ticket (125 cases)** was [reserved](results/observation/reservation.json)
+  for a later evaluation. Only its index metadata was read.
+
+See the [protocol](docs/OBSERVATION_PROTOCOL.md) and
+[results and reproduction commands](docs/OBSERVATION_RESULTS.md) for the
+denominators, fault-level scores, and limitations.
+
+## Compare methods in the first minute
+
+All methods use the before-fault history and the first 60 seconds after the
+supplied fault time. On Sock Shop, the forest trained only on Online Boutique
+ranked the correct service first in **119/125 cases (95.20%)**.
+The nonconstant z-score got **111/125 (88.80%)**, and the top-three
+median/MAD baseline got **118/125 (94.40%)**.
+
+See the [first-minute scores and fault breakdown](docs/OBSERVATION_RESULTS.md).
+Run `python scripts/show_case.py re1ob_adservice_cpu_3` to trace one case from
+raw measurements to features and its saved ranking.
+
 ## Original heuristic results
 
 All metrics are **service-level**, between 0 and 1, shown here as percentages.
@@ -169,7 +244,7 @@ The ranker receives no fault label, case identifier, or root label.
 
 **This is offline localization after an incident**, using the full available
 post-injection recording. It does not yet detect an incident online or establish
-causal propagation. The original heuristic experiment had no training split. The supervised stage above adds grouped train/test folds, but no cross-system generalization or deployment result. The
+causal propagation. The original heuristic experiment had no training split. The original supervised experiment used grouped folds within Online Boutique. The
 constant-metric rule was chosen after looking at failures on these same cases,
 so its score is an analysis result, not a held-out test.
 
@@ -263,16 +338,6 @@ this pinned environment. We did not downgrade it or claim a BARO result. See
 
 Docker, Kubernetes, new fault injection, a dependency graph, and GNN training
 remain deliberately not set up. Existing raw files were not modified.
-
-## Next steps
-
-1. Try robust scaling (median/MAD) and other aggregations as stronger statistical baselines.
-2. Completed: fixed Random Forest, scenario-grouped CV, feature ablations and root-service holdout. Reserve genuinely new data before further model selection; do not retune to these diagnostic results.
-3. Learn an anomaly encoder and compare it with a simple learned service ranker.
-4. Verify application dependency topology, then test a GNN against an otherwise
-   identical model without graph edges. Do not assume graph learning is causal.
-5. Later collect controlled fault-injection telemetry and reserve another whole
-   application for cross-system evaluation. These steps are proposed, not run.
 
 ## Citation
 

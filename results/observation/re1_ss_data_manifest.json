@@ -1,0 +1,1266 @@
+{
+  "repo_id": "phamquiluan/RCAEval",
+  "repo_type": "dataset",
+  "revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e",
+  "subset": "RE1-SS",
+  "download_method": "huggingface_hub.snapshot_download(token=False)",
+  "n_cases": 125,
+  "files": [
+    {
+      "path": "cases.parquet",
+      "bytes": 29500,
+      "sha256": "c49a288920dbba2e8e724679a14636d5c7eb2b45426bba14007ef79a6c0ab1bb"
+    },
+    {
+      "path": "re1ss_carts_cpu_1/metrics.parquet",
+      "bytes": 130921,
+      "sha256": "25d22bb722e4a83d33d5e061012eeb5c3986bd3627c3fd5f2f41abce2a35df3d"
+    },
+    {
+      "path": "re1ss_carts_cpu_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "17ccf59139191dfc9b176f126d223dc8488bf44eaeb9d9a8f81ec060ff62a798"
+    },
+    {
+      "path": "re1ss_carts_cpu_2/metrics.parquet",
+      "bytes": 107906,
+      "sha256": "4d515069459c0bfd799e8b79e5f109aa6ded6cabf91f9c7d3200f4ba90097580"
+    },
+    {
+      "path": "re1ss_carts_cpu_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a1e5c39d54602e29b81aaa60fb7382d638dfa455bc3faee2d6c4cb9fbef888c3"
+    },
+    {
+      "path": "re1ss_carts_cpu_3/metrics.parquet",
+      "bytes": 107673,
+      "sha256": "a2382fcb9c524f2203fcdcd099629cf2612dc9f7aebd472459e588d2a084127f"
+    },
+    {
+      "path": "re1ss_carts_cpu_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "2937c354754df3f9b4e7abb774bfdd9bf3f39357cb4be229a2cd068901e57591"
+    },
+    {
+      "path": "re1ss_carts_cpu_4/metrics.parquet",
+      "bytes": 111573,
+      "sha256": "8c3071aa76c485aa573231c112b5b7eef8e241dc72e827612b0d4ee21ee36d06"
+    },
+    {
+      "path": "re1ss_carts_cpu_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1fb037a3b080d0fbcd6fca554efa4f7a5af083917152aa8c4cc2db6abb3abc2d"
+    },
+    {
+      "path": "re1ss_carts_cpu_5/metrics.parquet",
+      "bytes": 122174,
+      "sha256": "9f00c57e1b0196675d14a9294f31e86da639f69cdf177ad3d4ba437b236a4ff3"
+    },
+    {
+      "path": "re1ss_carts_cpu_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "e5437d802c8859b364598e8cad91f99f46a0ec2885f97f08dc1da2cb25e3b57b"
+    },
+    {
+      "path": "re1ss_carts_delay_1/metrics.parquet",
+      "bytes": 137103,
+      "sha256": "13fe8d47353843055a452ac69243df489fdad51dda471f44b6a44f0de42d94e8"
+    },
+    {
+      "path": "re1ss_carts_delay_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "6ce64df7677dc54d64eb1769ab20ba540b0efdd6ecdded249b2934c620cc1bd3"
+    },
+    {
+      "path": "re1ss_carts_delay_2/metrics.parquet",
+      "bytes": 101836,
+      "sha256": "5bc4c19a385f8bbe00b30b4aa70c1ed5e3408ead100025fe822d0dc5a517b498"
+    },
+    {
+      "path": "re1ss_carts_delay_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "64165b4ec9ea209a2a0c03158c6594c0b7cc503a0bab848903af157102e210e7"
+    },
+    {
+      "path": "re1ss_carts_delay_3/metrics.parquet",
+      "bytes": 103708,
+      "sha256": "bcd59322b90842d5aa1ebda393b065c35bbe4bf56ee880385cb0bf2053f8375d"
+    },
+    {
+      "path": "re1ss_carts_delay_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4c957c1ffdb2b31db5acd129ca9cdebb42d19dc8857799c49e12de2efb60c468"
+    },
+    {
+      "path": "re1ss_carts_delay_4/metrics.parquet",
+      "bytes": 123151,
+      "sha256": "016c94786c68dcdccdcf9ceaf7746080b4cf51e3f676c3b1619fec6fad0834ec"
+    },
+    {
+      "path": "re1ss_carts_delay_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d7da0d098d12dfe1e974269b0696cb5164968d9d218b97dbec018a90c22a59e6"
+    },
+    {
+      "path": "re1ss_carts_delay_5/metrics.parquet",
+      "bytes": 124083,
+      "sha256": "4532a237a17e5c3bd1b4964fe1d1d490364e463423aa2a3d14646e6032738bf3"
+    },
+    {
+      "path": "re1ss_carts_delay_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "24bcd2a72782f7c25e5c4a8f604de1d9c77d5af914592cdc07dbe36a2e1e6702"
+    },
+    {
+      "path": "re1ss_carts_disk_1/metrics.parquet",
+      "bytes": 143615,
+      "sha256": "77e657a894cb8dfb91c3a31dbe8cc3e634cd2e7a4ce76ec2db1bf9cf54a67846"
+    },
+    {
+      "path": "re1ss_carts_disk_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "0e95ed4bfb67f1c1020fb74e83c5204aa0d83e4f697a08ff981fb578565f9e77"
+    },
+    {
+      "path": "re1ss_carts_disk_2/metrics.parquet",
+      "bytes": 137352,
+      "sha256": "7ea97d179d8e253adb261f72d14b4fdb877d1902fb6de75373ca74402d331d6b"
+    },
+    {
+      "path": "re1ss_carts_disk_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "7b997ad8137dd8fc28f0697b255ab0b7017e243c538186f4d7b97836ed6198b8"
+    },
+    {
+      "path": "re1ss_carts_disk_3/metrics.parquet",
+      "bytes": 136009,
+      "sha256": "6c3749ef7519aabdc7585d8c7d3d5fc2fc888394eed515e7163b9701bb41f62d"
+    },
+    {
+      "path": "re1ss_carts_disk_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "86a31bed619c3e2ea6ea8a22c82b924b02693f031612c607cda818ecb2482406"
+    },
+    {
+      "path": "re1ss_carts_disk_4/metrics.parquet",
+      "bytes": 137348,
+      "sha256": "766d1ab7340185a6f2b3bcee3fb1bed545e42f78bba8d181a8d380e99e48eff5"
+    },
+    {
+      "path": "re1ss_carts_disk_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "fb61e79cb96c537eaeb4a3fc8898f690e9646262554cc5ba4347040af638a0f6"
+    },
+    {
+      "path": "re1ss_carts_disk_5/metrics.parquet",
+      "bytes": 137962,
+      "sha256": "e13f563ca246d62193472d0b81b368cb2569e5647aba1006ee78d61eb2e6f558"
+    },
+    {
+      "path": "re1ss_carts_disk_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "92c935052e84ae365046b089d86a7c9be78cd96d451fdc81d453e4b6f68dd8cb"
+    },
+    {
+      "path": "re1ss_carts_loss_1/metrics.parquet",
+      "bytes": 137456,
+      "sha256": "63c633517ea3ba8a79189caf85a88cf8d1f68a2e451aecf2e03d212777d572e9"
+    },
+    {
+      "path": "re1ss_carts_loss_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "c43b3eee40c9cbda2eea07c616a6ef6f1c2de28afda2bdd17491a59c5db3402e"
+    },
+    {
+      "path": "re1ss_carts_loss_2/metrics.parquet",
+      "bytes": 106449,
+      "sha256": "c92cce3686db798c4ba59967d032b8f9b835bd6920867d39cf9bcd0bc3969796"
+    },
+    {
+      "path": "re1ss_carts_loss_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "efcc9448fae6d9351291c24ade59f95912ac3040e617a776d8a80bf7cd5e185d"
+    },
+    {
+      "path": "re1ss_carts_loss_3/metrics.parquet",
+      "bytes": 116089,
+      "sha256": "08b30dd58346ff4637408b94c21c0b8b55e94b7e698a3c536dbd8d6ed7afa5ed"
+    },
+    {
+      "path": "re1ss_carts_loss_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b0a7dd27dcb452b9645770d22bbab426d78b47485be926243bf60f9e17feba14"
+    },
+    {
+      "path": "re1ss_carts_loss_4/metrics.parquet",
+      "bytes": 119332,
+      "sha256": "ea684a0717db8a2c74779f70b41cba20278bd7b690f0f1d7d3d8d96b90bd8e72"
+    },
+    {
+      "path": "re1ss_carts_loss_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ff0903fdbc82441b82b6a0fdd215d9f412922ef8ae240ecaffc351eecf40276b"
+    },
+    {
+      "path": "re1ss_carts_loss_5/metrics.parquet",
+      "bytes": 120076,
+      "sha256": "446bc70e3eace223cf9d01af66021e8b546718b56ff21b2d5e4d0d3976ceb678"
+    },
+    {
+      "path": "re1ss_carts_loss_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "54addb56544b3c733113a546bb3bd35b34ca986b7db4f1f19677c3c58bdfbc15"
+    },
+    {
+      "path": "re1ss_carts_mem_1/metrics.parquet",
+      "bytes": 128148,
+      "sha256": "a6b367ebf4089faef391e6955ae6be729643107cb143879942f7511d40a3b99b"
+    },
+    {
+      "path": "re1ss_carts_mem_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a76563a575ae446ff4d7316c328378c7a3528228bd9eae2fb2f68db2b30b51ce"
+    },
+    {
+      "path": "re1ss_carts_mem_2/metrics.parquet",
+      "bytes": 111574,
+      "sha256": "ebaedb253348d99b660b1351f152fab2edebdfaba8fc2afe31d8d2a7cf2ad139"
+    },
+    {
+      "path": "re1ss_carts_mem_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "80758efc01c3d4762674b0a5376bce6eb996fcb9afadb7dabb2906951c3dd0f3"
+    },
+    {
+      "path": "re1ss_carts_mem_3/metrics.parquet",
+      "bytes": 119482,
+      "sha256": "99f05477f14486d3834010b18b9766496c55e4f3283f8d929ec6985e44e7d243"
+    },
+    {
+      "path": "re1ss_carts_mem_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "3f460087263c617ec99f22c3c24439e01b1052cb8b37f91b63f13c12b47304c9"
+    },
+    {
+      "path": "re1ss_carts_mem_4/metrics.parquet",
+      "bytes": 119589,
+      "sha256": "c2f953118874bf9c00c8c6675d0d95d6106d1ff832d47dc2120fc806d5a117d2"
+    },
+    {
+      "path": "re1ss_carts_mem_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "adfe0c7fc52008693cd0665241f59a1b19f52a8bfbc936312837f2ae7f79b55b"
+    },
+    {
+      "path": "re1ss_carts_mem_5/metrics.parquet",
+      "bytes": 117332,
+      "sha256": "64981002f38d3571c0bcc93e4b79d2d14aecad2fdcb27996d684894a0b091979"
+    },
+    {
+      "path": "re1ss_carts_mem_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "e9fef11471a76e226ffd1a384ca9b38762b93cf13e9c5ce82d2f6830c96cecf5"
+    },
+    {
+      "path": "re1ss_catalogue_cpu_1/metrics.parquet",
+      "bytes": 129032,
+      "sha256": "8d88da4904e3305331182020c59a3591e6fad233f340b0cc09fdf79d1777afc0"
+    },
+    {
+      "path": "re1ss_catalogue_cpu_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1289e2d34ee0643d9644c1012da99fd3ab020432183588168a66f053b77da5fd"
+    },
+    {
+      "path": "re1ss_catalogue_cpu_2/metrics.parquet",
+      "bytes": 102477,
+      "sha256": "a9cc042a7236e5ec303bf15b6441bdb71038fbdceaee15c05ed8ba9abc8c46b6"
+    },
+    {
+      "path": "re1ss_catalogue_cpu_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "785eb9160031aada98357316948a77c2f4ed9a689f80c03993aabf33395a5e34"
+    },
+    {
+      "path": "re1ss_catalogue_cpu_3/metrics.parquet",
+      "bytes": 107267,
+      "sha256": "45f1d83adb3e08ea326750e2e2512b232c9c0ad730650b70af918f9f1b34e9e2"
+    },
+    {
+      "path": "re1ss_catalogue_cpu_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ad0d9e8f1dd4fc5decb6acc5762d227459f35d3f98bdc898106f51c11c9b748b"
+    },
+    {
+      "path": "re1ss_catalogue_cpu_4/metrics.parquet",
+      "bytes": 117421,
+      "sha256": "aa2caa538bb5995f84908fd26ae082c2ec90d650c5d3bf9742073847f3f01cf9"
+    },
+    {
+      "path": "re1ss_catalogue_cpu_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ed1783f26e2c100add612fe6412a09a2dfcf1f9b51dc7df4487d5c68efcf0266"
+    },
+    {
+      "path": "re1ss_catalogue_cpu_5/metrics.parquet",
+      "bytes": 126271,
+      "sha256": "a1b19c6f2bed5554948f9e1c7c8a5a3f87d83b81a4766a9a76c912f220216b2e"
+    },
+    {
+      "path": "re1ss_catalogue_cpu_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "800701ecd91caee57fe28f3a13082bceee0808010905c222798225835daa4618"
+    },
+    {
+      "path": "re1ss_catalogue_delay_1/metrics.parquet",
+      "bytes": 115446,
+      "sha256": "ad7b1af3630fe0ecec67874a30345451ceec6de1445eb3017f1c930b12706e0d"
+    },
+    {
+      "path": "re1ss_catalogue_delay_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f48e18e339860d2a44ef91cff8413946fe0bc34f1b4958effc3e898e799f7aed"
+    },
+    {
+      "path": "re1ss_catalogue_delay_2/metrics.parquet",
+      "bytes": 118609,
+      "sha256": "5e7d6c72c65b64d6bd2e7247e0ab6aad1c83cbfa66091359ece33d9458e8f8a5"
+    },
+    {
+      "path": "re1ss_catalogue_delay_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "c3fa102d74659614c0962bdd9149d8887c2049ce38d3d5c20971a1625b599eb5"
+    },
+    {
+      "path": "re1ss_catalogue_delay_3/metrics.parquet",
+      "bytes": 120648,
+      "sha256": "0adfbd8b1dc5beb05457bad92dde293147fa1aee61525a7874758252bd69e753"
+    },
+    {
+      "path": "re1ss_catalogue_delay_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a269acbfdac3aa525ae42a2d552b8ba06332e624eb9d4ac44d307221a38dbb98"
+    },
+    {
+      "path": "re1ss_catalogue_delay_4/metrics.parquet",
+      "bytes": 119645,
+      "sha256": "fa5b9f3b58b7e8795f8472547208eca57e980c00b46eeaa4469877f1a5cd799a"
+    },
+    {
+      "path": "re1ss_catalogue_delay_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b1c32109ad69e1f946c4d3337445affbf519ea0fa9437c768ebee6373836c0b9"
+    },
+    {
+      "path": "re1ss_catalogue_delay_5/metrics.parquet",
+      "bytes": 121417,
+      "sha256": "5ac319a45e3f23d9b3c386860db05c0d0ac13557640bf7b8f316681454327352"
+    },
+    {
+      "path": "re1ss_catalogue_delay_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "45d573ca81279c806bbf3d03505c3e64632f1223436c3130b827ab7bf89386d4"
+    },
+    {
+      "path": "re1ss_catalogue_disk_1/metrics.parquet",
+      "bytes": 142400,
+      "sha256": "98c6be2169116a27c24894f6c74381f83ecedd6c13f5f39ea62f4bdbbaccc766"
+    },
+    {
+      "path": "re1ss_catalogue_disk_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "08f84433f6d57b1b54f5535dbc8fb57f6311a39e7184eb285209f5038120f760"
+    },
+    {
+      "path": "re1ss_catalogue_disk_2/metrics.parquet",
+      "bytes": 145148,
+      "sha256": "83704f478fb2a7a89132aed1b9da49c1a6e20c9674e13b0332d0df98442ad669"
+    },
+    {
+      "path": "re1ss_catalogue_disk_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "fd71b31b5c33ec759f186d5ac90a20d34189d69aa439288c5a786f6f0762c628"
+    },
+    {
+      "path": "re1ss_catalogue_disk_3/metrics.parquet",
+      "bytes": 134086,
+      "sha256": "8e129a17eab3c3418e6dddf0014568b575b092267ab17098bd55ab4ef5b4bf6d"
+    },
+    {
+      "path": "re1ss_catalogue_disk_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "2b2f84296df323dd02f233262a16ac00ce7716cd6fa6815f145c0bb4b2c596b5"
+    },
+    {
+      "path": "re1ss_catalogue_disk_4/metrics.parquet",
+      "bytes": 119458,
+      "sha256": "5dcd5d5b9f0a4082ab10834195c420b2602c72d22a90ce26c2ad705131c1057c"
+    },
+    {
+      "path": "re1ss_catalogue_disk_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "8c8b6cd23b7764345e386c5b571f0e90d1d244f2e1dc51e0e734ff0d02ec9a65"
+    },
+    {
+      "path": "re1ss_catalogue_disk_5/metrics.parquet",
+      "bytes": 136106,
+      "sha256": "6bead67075a5e3fe2e3352f5502dad6b54b5419f6791ada39d92cadfbbb52147"
+    },
+    {
+      "path": "re1ss_catalogue_disk_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "954c8f00edbe223160328efac2877572d4d13cba47019d436e273e0f9e63daec"
+    },
+    {
+      "path": "re1ss_catalogue_loss_1/metrics.parquet",
+      "bytes": 131019,
+      "sha256": "79309c213024dbe5d6225b31822b28a114c1e3534a0970ba49a9f2ab1c199619"
+    },
+    {
+      "path": "re1ss_catalogue_loss_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "94f99bca03500e73cc4cfc5d46d1a7d0f00407fb026eb553f267ffd4802fff33"
+    },
+    {
+      "path": "re1ss_catalogue_loss_2/metrics.parquet",
+      "bytes": 122871,
+      "sha256": "cd7dbf7bb5fc6a15c7a8b5ed35c17ec3433961816c568ef925a77ea33401a7d1"
+    },
+    {
+      "path": "re1ss_catalogue_loss_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d846722722a26cff43e73448e578c7aeffb58aae9e52412b2abbfd59cbc3d366"
+    },
+    {
+      "path": "re1ss_catalogue_loss_3/metrics.parquet",
+      "bytes": 121825,
+      "sha256": "9ddbd5fcbaeca09ede0dcd43a4504f77ae2f386124608f992994f3f71c7a2277"
+    },
+    {
+      "path": "re1ss_catalogue_loss_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "cea8fba44090e9a2f60e01437d4119c619eae938d67dab0ed4652d0e2bacde7b"
+    },
+    {
+      "path": "re1ss_catalogue_loss_4/metrics.parquet",
+      "bytes": 124723,
+      "sha256": "9fd16100d96003dccb6806a7a297608b3571c849d2e655ecf604a92e6dd34693"
+    },
+    {
+      "path": "re1ss_catalogue_loss_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f0dc19642bbfbe0992cfcc9783a446c8e00f470c345633c11383e3eb81060f00"
+    },
+    {
+      "path": "re1ss_catalogue_loss_5/metrics.parquet",
+      "bytes": 127596,
+      "sha256": "39c50c73c61c5b7dcecd2302502c97484a540e834437c6a1940ea39c195605b7"
+    },
+    {
+      "path": "re1ss_catalogue_loss_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f958811530470357047aedeb694c7a2de8f07f831281013aadb04f25a58d4fa6"
+    },
+    {
+      "path": "re1ss_catalogue_mem_1/metrics.parquet",
+      "bytes": 121889,
+      "sha256": "da1bc7e5111b140521081aead8a6817851c76ce4a60005beefca3f077b9ae819"
+    },
+    {
+      "path": "re1ss_catalogue_mem_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "15dc76e72cf17481e8cf95e418969e4a341571ede1cecc95a54bca5d1a8e4c32"
+    },
+    {
+      "path": "re1ss_catalogue_mem_2/metrics.parquet",
+      "bytes": 105781,
+      "sha256": "0a92b6c9968987bb6f55e93f69540f5bece1773c4bb9d4cf8003f454814cc174"
+    },
+    {
+      "path": "re1ss_catalogue_mem_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4b1c9a6e3fbb74651c1dd34a4ee803ab6774ee2f8759584481600b8d0d828c92"
+    },
+    {
+      "path": "re1ss_catalogue_mem_3/metrics.parquet",
+      "bytes": 114676,
+      "sha256": "3a2a6c802a5df1a1d60670c32f0a88f49d22bec29ed85d2bccab185b2d01595d"
+    },
+    {
+      "path": "re1ss_catalogue_mem_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "7dfdd5078c1f0da2e58582addb9943dd6012e2820bdef5ec2d262ef9f8e8a826"
+    },
+    {
+      "path": "re1ss_catalogue_mem_4/metrics.parquet",
+      "bytes": 133706,
+      "sha256": "b45638c9b0ab5fae306e27626a5a35b822fa25f144eab2931d86bf128b85c56c"
+    },
+    {
+      "path": "re1ss_catalogue_mem_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "c681befe54c28ac808130ddc814921221bbaefded0acec5fc3cb50227407e9b9"
+    },
+    {
+      "path": "re1ss_catalogue_mem_5/metrics.parquet",
+      "bytes": 121201,
+      "sha256": "23bc41d0636be5001e9c12d4a55f687c2cf8e7b01f013469794def4695929cd0"
+    },
+    {
+      "path": "re1ss_catalogue_mem_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f5a37fbe2a3fe43e8126b6fb0a1524871159d30db40ee8bc5c1874889272220b"
+    },
+    {
+      "path": "re1ss_orders_cpu_1/metrics.parquet",
+      "bytes": 118907,
+      "sha256": "17d920fcc65555eec9b5dac9939768b8492d5818fecb359bbc31fcbd13fe0cf2"
+    },
+    {
+      "path": "re1ss_orders_cpu_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "00142ced4973e35a92627ed5ec39a0a8e48cb9e6756edbf875b400ea29da830b"
+    },
+    {
+      "path": "re1ss_orders_cpu_2/metrics.parquet",
+      "bytes": 104134,
+      "sha256": "4b5e803697b4d890730c93e43c771d3fdc0fe06cfc3fca332c90be9910b70623"
+    },
+    {
+      "path": "re1ss_orders_cpu_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f06768785df9e90557f9a08eb8c75357f9ac3cb6c27412dce6067cb958587a8b"
+    },
+    {
+      "path": "re1ss_orders_cpu_3/metrics.parquet",
+      "bytes": 99191,
+      "sha256": "d5f16faa0ebd836574be6c202df2e8b53191e7372192dca3d0a2b1f5b2b8df39"
+    },
+    {
+      "path": "re1ss_orders_cpu_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b2321a176a9f50f6b447f88bc4fe9d7adb3b5f1c6ae74f2878875379d9d313f0"
+    },
+    {
+      "path": "re1ss_orders_cpu_4/metrics.parquet",
+      "bytes": 117886,
+      "sha256": "1ea298aed590c57e560c02ec7c09b91976195783929434e907c6f0b534f28ccb"
+    },
+    {
+      "path": "re1ss_orders_cpu_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4cf15c37de120fadb42712e8e030bd9ed7a9a353c4dd07d4de4209f9516539d3"
+    },
+    {
+      "path": "re1ss_orders_cpu_5/metrics.parquet",
+      "bytes": 119173,
+      "sha256": "2967e34ce7d9aa352391be9586bf527c430f5026ac83c3c31d13d2078b4b7c38"
+    },
+    {
+      "path": "re1ss_orders_cpu_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "0231b22edf7c4fa61088b213f9d9e7e9aac7bf33387fd02d7ab9fe56130395e5"
+    },
+    {
+      "path": "re1ss_orders_delay_1/metrics.parquet",
+      "bytes": 121386,
+      "sha256": "b34f06a7052c046048dcfa39015cee6e543939509987db0a54afb52b0b70726a"
+    },
+    {
+      "path": "re1ss_orders_delay_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "67ddfef782632e130bb3958ebcfc7f62c367f070ef70eaded7001af94322eb75"
+    },
+    {
+      "path": "re1ss_orders_delay_2/metrics.parquet",
+      "bytes": 106664,
+      "sha256": "3b3e0e2304a74c3dd2533c4395c7623c7e2e6c5962bbec4aebd07156dd1fdd7f"
+    },
+    {
+      "path": "re1ss_orders_delay_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "c7d83c160cc9329304576a687d36bfd2465ab3db0421eb5a05df1996a9fdc86b"
+    },
+    {
+      "path": "re1ss_orders_delay_3/metrics.parquet",
+      "bytes": 109546,
+      "sha256": "266807afcba8189481a1db80796f5b0229869cbb3cd16c20b8797ec6f754a26e"
+    },
+    {
+      "path": "re1ss_orders_delay_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "12cf08b241fb41fe21623b28e4d506fcde9212e05cebdd1c65a223a59d556366"
+    },
+    {
+      "path": "re1ss_orders_delay_4/metrics.parquet",
+      "bytes": 119491,
+      "sha256": "529f4e4c455a84cca43bee0b3ac22414f33609526760d2edd8809a029400adca"
+    },
+    {
+      "path": "re1ss_orders_delay_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "cbc0bebcf16e7ab3e8ea682c763e87a727702598a65102a7d4debb0bd9609c7d"
+    },
+    {
+      "path": "re1ss_orders_delay_5/metrics.parquet",
+      "bytes": 122172,
+      "sha256": "282fb01a0bd2dab12f585a4c78598d661cfc9746d4af620ad861f5344258d74e"
+    },
+    {
+      "path": "re1ss_orders_delay_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ce4756a38308bdafff0accba6bacce1cc73f5ad741055d891f12ea596ed3fa18"
+    },
+    {
+      "path": "re1ss_orders_disk_1/metrics.parquet",
+      "bytes": 140531,
+      "sha256": "c8ab87520beb168529f52e7c556ce181eb9a0997739912532ef73e6416ef79e1"
+    },
+    {
+      "path": "re1ss_orders_disk_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "bf3416682a6ab1dc83a1a522b31131c921675e3d47dbaa457664f2188f80bb18"
+    },
+    {
+      "path": "re1ss_orders_disk_2/metrics.parquet",
+      "bytes": 129169,
+      "sha256": "ff2b68b268cf1cd439b0661578fbfb1a79658ae6ef8a6c39be0ac16161c0999c"
+    },
+    {
+      "path": "re1ss_orders_disk_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4541f8a0a19b79d6e0b12cb9e4cb429ffd13b8b9092a22762168d6f66862e9f3"
+    },
+    {
+      "path": "re1ss_orders_disk_3/metrics.parquet",
+      "bytes": 140703,
+      "sha256": "93e9037bd18ea92e15570128116e32bb9f4ffbe9bc7a783753d3cf883e78c3ef"
+    },
+    {
+      "path": "re1ss_orders_disk_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "7c00d5bb1b51eb54f9c0f952f252cb07b42623a1eb9c6974195fe4d6220a8075"
+    },
+    {
+      "path": "re1ss_orders_disk_4/metrics.parquet",
+      "bytes": 136620,
+      "sha256": "623c655ff181f8731b090cc115ab02ee5a116467b3c5b5e15e8c8ad9a04b24e7"
+    },
+    {
+      "path": "re1ss_orders_disk_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a3ee5304740817b36baa6c9fcc562e22dd89b58ce516709199551ca0bcef9b1d"
+    },
+    {
+      "path": "re1ss_orders_disk_5/metrics.parquet",
+      "bytes": 136846,
+      "sha256": "8dd88fd4e178e119e8c3e6645c019c4b1414307485ebc261d983e498fac7cabc"
+    },
+    {
+      "path": "re1ss_orders_disk_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a350562dbd9b4cd435ef434e757f16ea7b51a4c6fc64288dbce186d505906ebe"
+    },
+    {
+      "path": "re1ss_orders_loss_1/metrics.parquet",
+      "bytes": 130871,
+      "sha256": "e0b5ff54c29997cfdd7936dc307494ee4f3e3d037b10913e85383da1376fa75b"
+    },
+    {
+      "path": "re1ss_orders_loss_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b77091bb6c9de8c3bbfbc4bff1c2e7290ff7cebaf6d4a9350647eba6ed6cd5d2"
+    },
+    {
+      "path": "re1ss_orders_loss_2/metrics.parquet",
+      "bytes": 131797,
+      "sha256": "a6a3a3d330c0b4bbe7e53f7baf1fdf73682959a11b30c784e6ffa0a686ea7c43"
+    },
+    {
+      "path": "re1ss_orders_loss_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "cf14131497653ce0a2baf62b602c75b0003003598bbdf738df9e51fe54b59a1e"
+    },
+    {
+      "path": "re1ss_orders_loss_3/metrics.parquet",
+      "bytes": 135963,
+      "sha256": "961a5b19c8c5f5b33ac8614c017c1b273e4a8b563ec94f869441a11556cadfa5"
+    },
+    {
+      "path": "re1ss_orders_loss_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "6f0c3fe93875723da38a676dfddea2e7e10c6d0a66abe3b213d171f1f704d0d0"
+    },
+    {
+      "path": "re1ss_orders_loss_4/metrics.parquet",
+      "bytes": 131378,
+      "sha256": "50d512c21b4d242999aa6321d33b93f3836a2ad481b5da818a0a4144504a0f42"
+    },
+    {
+      "path": "re1ss_orders_loss_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "82dbdba19a1e091eb651ade283eda2a1bccc23474ff7698b3a4b7b3874bbb277"
+    },
+    {
+      "path": "re1ss_orders_loss_5/metrics.parquet",
+      "bytes": 130179,
+      "sha256": "62eaccf18d32921cd1b990b63eb0b6ecacb3bed1773f1fb71dac2a80770ed1c4"
+    },
+    {
+      "path": "re1ss_orders_loss_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a08cfebbd9907a9e6b8275c9d9e13b71d00b2c4a12f96b60921fc985cd141500"
+    },
+    {
+      "path": "re1ss_orders_mem_1/metrics.parquet",
+      "bytes": 129904,
+      "sha256": "5ad026f3990a2375497bd36e31aa15b8ad0d31671f89b37c782f72cf98d34695"
+    },
+    {
+      "path": "re1ss_orders_mem_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "76ef67bff35a42c59970ec2e2a6c5ab88b46cc4452bd929be5416b75ba3cf7eb"
+    },
+    {
+      "path": "re1ss_orders_mem_2/metrics.parquet",
+      "bytes": 120574,
+      "sha256": "814a3ead7d8fb116190a42da37506c885c74f1565c71c766437d42ba467f1199"
+    },
+    {
+      "path": "re1ss_orders_mem_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1b98fba1a7aaec5e87b59d8f030a8388b6a53fc250f11b3be86d7e58e516e2ab"
+    },
+    {
+      "path": "re1ss_orders_mem_3/metrics.parquet",
+      "bytes": 125667,
+      "sha256": "2a7c096d24fa0f9ccb4cd8ccb85e7871953fb3354a71f6513fe74a0c1bbf0681"
+    },
+    {
+      "path": "re1ss_orders_mem_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "308fdfcad414030991bfe18eb3c898da55f2bb8806e946ce3ef7801cd934f1a2"
+    },
+    {
+      "path": "re1ss_orders_mem_4/metrics.parquet",
+      "bytes": 113223,
+      "sha256": "e5dc06247a2bec1316997d8b590d0faf297ee955d918de9933c45cb19ff59726"
+    },
+    {
+      "path": "re1ss_orders_mem_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b569c6ec2b0e6a8ea2b0ecf3df5de6916c5b8c81671dcad826f092d4c5b3d999"
+    },
+    {
+      "path": "re1ss_orders_mem_5/metrics.parquet",
+      "bytes": 112559,
+      "sha256": "59a3f67fd799ec8012018b217f5e5a982638c257b6fe1869372401fd0d054127"
+    },
+    {
+      "path": "re1ss_orders_mem_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "8d4d300db506d4483e08a00bd2f02970fcab776b0594c67602d3f8a41f0af884"
+    },
+    {
+      "path": "re1ss_payment_cpu_1/metrics.parquet",
+      "bytes": 128278,
+      "sha256": "0e331003cace45d2737764434acff10789079f8842c0a8b966c2deceab2bf492"
+    },
+    {
+      "path": "re1ss_payment_cpu_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "c29e3f5b010ed03aeb4d1719328589d9050a85304f5bd003d1dd8c3fdfeb522a"
+    },
+    {
+      "path": "re1ss_payment_cpu_2/metrics.parquet",
+      "bytes": 111473,
+      "sha256": "6822ee30eb0f206f54f2a7e6c674ca9a916a6aba2343fe23aacaff64d4189402"
+    },
+    {
+      "path": "re1ss_payment_cpu_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b39294c4d74f572573dc3c6d7f113e2420989397ff9137b532a41554d3b39959"
+    },
+    {
+      "path": "re1ss_payment_cpu_3/metrics.parquet",
+      "bytes": 112951,
+      "sha256": "131b9212d0aaa329c22548b0245e37ab58cd63e69504dcc5d92c41d89133ac6f"
+    },
+    {
+      "path": "re1ss_payment_cpu_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "925738b8ead325cb326c8638557b92650584ae8ccb7e80d13de9dd2a65cd7169"
+    },
+    {
+      "path": "re1ss_payment_cpu_4/metrics.parquet",
+      "bytes": 116582,
+      "sha256": "69a71acb36eac277c1183e22021766bb0774f02cbf9632ab8669086bdb3ee5ab"
+    },
+    {
+      "path": "re1ss_payment_cpu_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f2688721a813d6321a17e9f26afebdac16fc6c6516ccfd668766a8f9258c1e01"
+    },
+    {
+      "path": "re1ss_payment_cpu_5/metrics.parquet",
+      "bytes": 117320,
+      "sha256": "8bfe8f98bbc6f946a17d145e8d0eb8fc1a45f57011aac7d8128a5fcc93ca4120"
+    },
+    {
+      "path": "re1ss_payment_cpu_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "7b59ffc7094e661066e445c69a6479aabc8538e0866a56be31eab6573e6d7cf1"
+    },
+    {
+      "path": "re1ss_payment_delay_1/metrics.parquet",
+      "bytes": 122337,
+      "sha256": "bc7deaa9fe40364a12003e73535ee3f44c30d5b28fd041d660947418ef6b8594"
+    },
+    {
+      "path": "re1ss_payment_delay_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1ae01659b2eaf17eb4f96f834a7b58452ac5522c0649c1a63c17db5d978a07a5"
+    },
+    {
+      "path": "re1ss_payment_delay_2/metrics.parquet",
+      "bytes": 116076,
+      "sha256": "8d43e2bd7ec74507f9939fe8ed794c2601a8a0c8b7b4344985ade718e0a411cf"
+    },
+    {
+      "path": "re1ss_payment_delay_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "267c5aecd730e081af27794682547ac0df657e9f2f0a535f96cfdabb5899e73a"
+    },
+    {
+      "path": "re1ss_payment_delay_3/metrics.parquet",
+      "bytes": 119452,
+      "sha256": "ae98a3fa62b7011721007c53a93c220a52f7874074fdef4021aab028bf1669fd"
+    },
+    {
+      "path": "re1ss_payment_delay_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "66c75df6eff2d2e4d42d9812c56afb0241e0554ca8e8f43af7584fe2320fe63f"
+    },
+    {
+      "path": "re1ss_payment_delay_4/metrics.parquet",
+      "bytes": 112687,
+      "sha256": "e2b8984b1527315add26c225f2d865d2a0687c463748227b0c06e5cd541bcdd9"
+    },
+    {
+      "path": "re1ss_payment_delay_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1dc13f2d3a2948257246f2c9a2c96e57bb734522de121f8866520119f0fef92f"
+    },
+    {
+      "path": "re1ss_payment_delay_5/metrics.parquet",
+      "bytes": 115217,
+      "sha256": "5f9d6d47f60716c5b60e83b3e8b9605c7464f6e6c2a7996db7a1b16e24145d7d"
+    },
+    {
+      "path": "re1ss_payment_delay_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "288b2bbfb00077327eb48e3b6bea5c4359b6e46e93d14cb7e4505e40c1e8540c"
+    },
+    {
+      "path": "re1ss_payment_disk_1/metrics.parquet",
+      "bytes": 140256,
+      "sha256": "b9c401abf2e520cc71dcdbc9304b560879e59436d8ec18974346c924de2d602e"
+    },
+    {
+      "path": "re1ss_payment_disk_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "6939253cb0d0f4a28b1e06aa5a28bec5d8aa79b41d5304f50d243aa4d43f56ad"
+    },
+    {
+      "path": "re1ss_payment_disk_2/metrics.parquet",
+      "bytes": 134357,
+      "sha256": "c487de1113476bebc3b76cdb6c051b7d85819012131b5b0bac14c4e721d33f1e"
+    },
+    {
+      "path": "re1ss_payment_disk_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "87a36485e698b2316e72ac0baff670d6b7164871947db741f7f4c5f8d8c77d56"
+    },
+    {
+      "path": "re1ss_payment_disk_3/metrics.parquet",
+      "bytes": 133159,
+      "sha256": "0b067f77c5667d2805b31844a070b580edcfda34b98926e33709843973a77af1"
+    },
+    {
+      "path": "re1ss_payment_disk_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "caa74f923b094af6e3a472e5bd06dfede096f6cfc62bb735c4269375d36c91b2"
+    },
+    {
+      "path": "re1ss_payment_disk_4/metrics.parquet",
+      "bytes": 128577,
+      "sha256": "75ab44d683c97f297264b82bf0e95267d98c88239a5a41019b4bd243e7b26a5f"
+    },
+    {
+      "path": "re1ss_payment_disk_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "35f18613534669d2a1b5514a3b1dcb0715dda09fa5c3b1947d0b33481f4ccf0a"
+    },
+    {
+      "path": "re1ss_payment_disk_5/metrics.parquet",
+      "bytes": 125064,
+      "sha256": "439e6b99149ba0b0f7e1130f38683d28407aaa69e9a9ca85325c7e69a54d7eed"
+    },
+    {
+      "path": "re1ss_payment_disk_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d1f1fdf8c8b766fcb87e8fff32871dddea58e91aa6a31c7f34751a3e6544378a"
+    },
+    {
+      "path": "re1ss_payment_loss_1/metrics.parquet",
+      "bytes": 126737,
+      "sha256": "65637d4d087f7ae8835d869872a9cc583137498e7c19575f40c35c6733d66732"
+    },
+    {
+      "path": "re1ss_payment_loss_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b8fc419890fd89b9f68d075b58dcf0b96e3bfe8cc1c82190a285c88e2e3eee99"
+    },
+    {
+      "path": "re1ss_payment_loss_2/metrics.parquet",
+      "bytes": 127783,
+      "sha256": "659ff273c591ff3ce6176d328bb899925a1e94cc58c1518f4fc9572020b0a24e"
+    },
+    {
+      "path": "re1ss_payment_loss_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "2949c6da55ddff2f06b56e86cef5ea0c90cd4221e5dd44aae396f2b5865be37d"
+    },
+    {
+      "path": "re1ss_payment_loss_3/metrics.parquet",
+      "bytes": 115469,
+      "sha256": "77b11822590612ab1d98d9d1fe5473d599a1e6e8934d2b8daa86c78a34fe90c4"
+    },
+    {
+      "path": "re1ss_payment_loss_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f8d3fbc33be2f7a4070ddc83881fde46b1505bb2e4cc5563c1f73604842dcf4f"
+    },
+    {
+      "path": "re1ss_payment_loss_4/metrics.parquet",
+      "bytes": 129856,
+      "sha256": "0b653ba0a02c44c3ffd85ba174f920ade046012ef463f13b5bcf49b55a5a5a2b"
+    },
+    {
+      "path": "re1ss_payment_loss_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ba8162200eb867cfafa06b43bb0e47c7db0669ce43e5300155b4ac3b1f3a21d8"
+    },
+    {
+      "path": "re1ss_payment_loss_5/metrics.parquet",
+      "bytes": 126413,
+      "sha256": "544ab56c0dc14439a13fc81d43bbd106085cf68725b0f41e1c4ed81eddd41dae"
+    },
+    {
+      "path": "re1ss_payment_loss_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "2a614196d50f4b7df8f2c275f1ee4b30cb56feb730861481f21a6c3afe86f840"
+    },
+    {
+      "path": "re1ss_payment_mem_1/metrics.parquet",
+      "bytes": 120101,
+      "sha256": "cfcf50e8f30f58c8101dee598be91a02cb34189bd27da12c050bbda70c3f62ea"
+    },
+    {
+      "path": "re1ss_payment_mem_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b5984e27e10a2540242b776cc0b649037d1bfcd692ab4257164216da36d86463"
+    },
+    {
+      "path": "re1ss_payment_mem_2/metrics.parquet",
+      "bytes": 112024,
+      "sha256": "12ff650e0b9863a8cd0e4d08345e7854534a2ffbb79dacde45b604eda433c26d"
+    },
+    {
+      "path": "re1ss_payment_mem_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "5a7ce33a4943eb789cdad1b903deb2a34bc89da792d516755323da77aeccf71f"
+    },
+    {
+      "path": "re1ss_payment_mem_3/metrics.parquet",
+      "bytes": 112998,
+      "sha256": "2635d3975c720e2dc2df8f0f0a135e7015b3dc963600fa23b36cf378dce88792"
+    },
+    {
+      "path": "re1ss_payment_mem_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a0efc5a27b75035cb3d225fc400c459c81a5b3c83351a05ece6d776419374d0b"
+    },
+    {
+      "path": "re1ss_payment_mem_4/metrics.parquet",
+      "bytes": 113751,
+      "sha256": "41829e62de9c124720fe0a3cc9bc7a8d204b24d292d9a1ace0db4e84753f0643"
+    },
+    {
+      "path": "re1ss_payment_mem_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "85f421d6cb49620292ec144af4c080da37d5036af7f5af0f6b1001b67eb5e349"
+    },
+    {
+      "path": "re1ss_payment_mem_5/metrics.parquet",
+      "bytes": 121227,
+      "sha256": "6cd48c50a35213558ddbbc52f53d52cd5f1805f8b94d3fd98addcf24fc3ce9f8"
+    },
+    {
+      "path": "re1ss_payment_mem_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "7a2cc6ee6b73e90504e6651d8700501b1736c323780b15dfe05ba1e96eaef8f9"
+    },
+    {
+      "path": "re1ss_user_cpu_1/metrics.parquet",
+      "bytes": 131925,
+      "sha256": "ec5c8cbf13e94d2b520170af7a0780569b24270b426396aa6f5d40ec6a0229d7"
+    },
+    {
+      "path": "re1ss_user_cpu_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "c2e100a1dc79dcdca608e7a7bf350756a1fade6d5cb9512cf04e9fd969ec97a3"
+    },
+    {
+      "path": "re1ss_user_cpu_2/metrics.parquet",
+      "bytes": 119741,
+      "sha256": "8f5520ca0bcafb23904f99cd4a9a33b8ab29bbd816d393ab56cdeef2f8c33cbd"
+    },
+    {
+      "path": "re1ss_user_cpu_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4bcf011af97e3b50f3ee712c93d760ee247610826171230efcef16b6dd566344"
+    },
+    {
+      "path": "re1ss_user_cpu_3/metrics.parquet",
+      "bytes": 121461,
+      "sha256": "c04ea3d2f8ce34538344634c4707f74c6ef5517f1bc46aa1719265c3851ef81c"
+    },
+    {
+      "path": "re1ss_user_cpu_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "edd6e86f8111dc65fc71d513550d4e6bbebb15eede3e614174261ee2f957b725"
+    },
+    {
+      "path": "re1ss_user_cpu_4/metrics.parquet",
+      "bytes": 138381,
+      "sha256": "4f21aaa0756982a250bdf5a86b389d4245992e1b179fbe7cba49c6f6793976be"
+    },
+    {
+      "path": "re1ss_user_cpu_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1e99abbcc24ba814f43f84c70f1b103e2fdecc1c7f70e4cd6cb016e5969281c8"
+    },
+    {
+      "path": "re1ss_user_cpu_5/metrics.parquet",
+      "bytes": 115238,
+      "sha256": "49becb682be39dc97bac5d3751b047995a9ef7dbf9195942371a234c9b3c42fe"
+    },
+    {
+      "path": "re1ss_user_cpu_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "9ec00f6580a5f1de747d942e25f9c98b05259bcaeb715fa6ab13974698b68853"
+    },
+    {
+      "path": "re1ss_user_delay_1/metrics.parquet",
+      "bytes": 139715,
+      "sha256": "821733934074719a5b4fcbab41ad4319d57f290d2d4401d261466f835e64551f"
+    },
+    {
+      "path": "re1ss_user_delay_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "93103c4eea44df66854abe888b4f73adb371c359af64b8ba85c5a3c0e0ea7375"
+    },
+    {
+      "path": "re1ss_user_delay_2/metrics.parquet",
+      "bytes": 112046,
+      "sha256": "ba0ca063bfed362f8722cc03801739dfd61d8595932a02780c9ea283d6a74759"
+    },
+    {
+      "path": "re1ss_user_delay_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d620872df7c857c299a71fe74fa4440bd94769c7d4426435ab6780a851cd263b"
+    },
+    {
+      "path": "re1ss_user_delay_3/metrics.parquet",
+      "bytes": 113167,
+      "sha256": "aa639223d7e53fc741b54f42681fb650a88507f380497ba677aea316d8ceeb53"
+    },
+    {
+      "path": "re1ss_user_delay_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "12ed974d9327ce2da5c8cea2bb2fed2a18395751719de1a8edea7f2ba8fd1393"
+    },
+    {
+      "path": "re1ss_user_delay_4/metrics.parquet",
+      "bytes": 116104,
+      "sha256": "876170b061c6d21971e30137a78b2f84c8d9cf7863ff83e0024b9cebdc7194bf"
+    },
+    {
+      "path": "re1ss_user_delay_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "fb01f6b8f6c8117ccfe841d9faf4997b1372d3fef9c76c75db34f37737653a39"
+    },
+    {
+      "path": "re1ss_user_delay_5/metrics.parquet",
+      "bytes": 118717,
+      "sha256": "bd9083c2d78f4a55b306ec70ddea5ef213a678b439de2fdc58cbb219276a1818"
+    },
+    {
+      "path": "re1ss_user_delay_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "0bfdd7e12b4ca194aff8d4188c5e6ef7c0fa56f498e7d79db62961f652ab0beb"
+    },
+    {
+      "path": "re1ss_user_disk_1/metrics.parquet",
+      "bytes": 137924,
+      "sha256": "94e9088a9848cbd9121fd9001f800a92aff1859110781cce46cb18bdcf277012"
+    },
+    {
+      "path": "re1ss_user_disk_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "613678d1bc84096b0015d7eee0d81dac73584d287ab53db745dea077dd5370e1"
+    },
+    {
+      "path": "re1ss_user_disk_2/metrics.parquet",
+      "bytes": 137725,
+      "sha256": "ecf70c39b52e79b6ed5292f4ef7b247563e4d436b88d4e903499df2b6f0f479e"
+    },
+    {
+      "path": "re1ss_user_disk_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "e282eed542bade471d31f61c8ce601568fb9667bd57c5395ca2921b5b8e9cedb"
+    },
+    {
+      "path": "re1ss_user_disk_3/metrics.parquet",
+      "bytes": 137145,
+      "sha256": "792c41176353610ecc672116c9307f18c52821c6cc3412012b2348605bc5bf14"
+    },
+    {
+      "path": "re1ss_user_disk_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "3511b472105c5d59b15aee4e5e73aeba52a11ca27859c2f024ff432896480e15"
+    },
+    {
+      "path": "re1ss_user_disk_4/metrics.parquet",
+      "bytes": 138530,
+      "sha256": "dcd809b1203c20adccaf033854bd6cbacb8ff82a1b7dac38e6bd437374dc68e9"
+    },
+    {
+      "path": "re1ss_user_disk_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "9ceb66508dcc2b1b51ed25eaafa493dd154db9027871d8d354a7985a0a7b1fb3"
+    },
+    {
+      "path": "re1ss_user_disk_5/metrics.parquet",
+      "bytes": 145334,
+      "sha256": "01fc3115f5c36a044a57f3760f8f95594b6caa75e6cff463963ef10f7f66edf2"
+    },
+    {
+      "path": "re1ss_user_disk_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "badcfb4730f509966f50ec614ae53bbfb82d69947afbdc536c56e9b26ebc0f1b"
+    },
+    {
+      "path": "re1ss_user_loss_1/metrics.parquet",
+      "bytes": 131940,
+      "sha256": "7096b8fbceb15b8f001af0673776924a168156a089db5c3007d926db452c9733"
+    },
+    {
+      "path": "re1ss_user_loss_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "303a4bbc5a67cf771b594ad7d5e92ee2318042f26d76330aee92407a6ccca12f"
+    },
+    {
+      "path": "re1ss_user_loss_2/metrics.parquet",
+      "bytes": 122472,
+      "sha256": "0358fc8790d2052c40d59e09b60715798e1db94fac6a33db8f40948db85c2434"
+    },
+    {
+      "path": "re1ss_user_loss_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "035f0dba1b38434bc5266e06d0d44d35128a5f99ae7569ec12b9a65ca3399825"
+    },
+    {
+      "path": "re1ss_user_loss_3/metrics.parquet",
+      "bytes": 116969,
+      "sha256": "a9c7f34372a3470d3e6b9aaa0cc3579b51e7298aa2b2272555f56e75abda8229"
+    },
+    {
+      "path": "re1ss_user_loss_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "3591c5e7bbaa8e587509a13619bf36ddc0f3cd1f29aa985cdeedef034a20f5ad"
+    },
+    {
+      "path": "re1ss_user_loss_4/metrics.parquet",
+      "bytes": 141376,
+      "sha256": "235522ed235fec486dc2f9cd80ecfa2e90848a7835fc0e6a45fa94a14a233f18"
+    },
+    {
+      "path": "re1ss_user_loss_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "7661b7b5d32f2578d66255dd3822fc51b45e2f5e05f2258b5c55fc9559369b3a"
+    },
+    {
+      "path": "re1ss_user_loss_5/metrics.parquet",
+      "bytes": 133890,
+      "sha256": "dba96ea0f1c7177e2e136ab6327daf04b762eb394d62b906d97fd555b67427b5"
+    },
+    {
+      "path": "re1ss_user_loss_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b3bd83967da2b2b25ae2e7be7df1384f0070cb0f4aa839b062c77b83e1f94468"
+    },
+    {
+      "path": "re1ss_user_mem_1/metrics.parquet",
+      "bytes": 109436,
+      "sha256": "9f64528e70250d3be1c20aabae441ae937786de4cebcc5dee4b993790647995f"
+    },
+    {
+      "path": "re1ss_user_mem_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "aecc5071a9b3db33c4b9991b67d55ca1be00d5aa4eaeed542fce29745a70cfa9"
+    },
+    {
+      "path": "re1ss_user_mem_2/metrics.parquet",
+      "bytes": 125207,
+      "sha256": "346d123e877a3018e80c79c800cc2ceb378152c8a41622b1851731cfa8969cf0"
+    },
+    {
+      "path": "re1ss_user_mem_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "22fd7738bb73d45d2c8638fa766b60c6a836481fdd77a7839ebb7075088f9d47"
+    },
+    {
+      "path": "re1ss_user_mem_3/metrics.parquet",
+      "bytes": 119014,
+      "sha256": "14bcb31d6c40093f038c5c4586383eb61a653b8dfaee0fdb79672ffead2aaf06"
+    },
+    {
+      "path": "re1ss_user_mem_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f24ad38bfd88730220e30fbc6e942e87447d5a9a029e36781528b6ead0271fee"
+    },
+    {
+      "path": "re1ss_user_mem_4/metrics.parquet",
+      "bytes": 119069,
+      "sha256": "da057a82b8ce5c73437c9e07f21277e516cd0b3276fb592f5a9a462961ed497a"
+    },
+    {
+      "path": "re1ss_user_mem_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "9cc272fab69afe2a023528adfd95e8e77c4baad48edee05eafa4a4b308e253bd"
+    },
+    {
+      "path": "re1ss_user_mem_5/metrics.parquet",
+      "bytes": 125295,
+      "sha256": "557fd2dbf7c305416de4c60250ae186ba56df5370f2a98779c2c5a9643600e53"
+    },
+    {
+      "path": "re1ss_user_mem_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4c444eb1f54ae5b417a2d0bcddec7d391348f33e6141e8cfc4b77b66583d5957"
+    }
+  ],
+  "total_bytes": 15461909
+}

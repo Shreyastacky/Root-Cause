@@ -11,8 +11,9 @@ not a guessed schema. Raw files remain unchanged.
 - Method: the official `huggingface_hub.snapshot_download`, with `token=False`.
 - First download `cases.parquet`; filter `dataset == "RE1-OB"`; request only
   `metrics.parquet` and `inject_time.txt` under each selected case directory.
-- `cases.parquet` contains metadata for 735 cases; **only 125 cases' telemetry**
-  was downloaded. No other system, logs, or traces were downloaded.
+- `cases.parquet` contains metadata for 735 cases. This audit covers the 125
+  Online Boutique metric recordings. The later [Sock Shop study](OBSERVATION_RESULTS.md)
+  stores its metric recordings separately.
 - The 251 selected data/index files total 31,866,704 bytes (see the machine-readable
   manifest for authoritative bytes and SHA-256 hashes).
 - The dataset card states MIT licensing. Cite the [WWW Companion 2025 paper](https://arxiv.org/abs/2412.17015).
@@ -68,7 +69,8 @@ metric or infer units from column names. Figures use raw recorded units.
 
 The text file holds a single integer Unix timestamp, e.g. `1685202688`.
 Normal rows are `time < inject_time`; anomalous rows are `time >= inject_time`.
-We use the entire available recording on each side, with no fixed-length crop.
+The original audit uses the entire available recording on each side. The
+[observation-window study](OBSERVATION_PROTOCOL.md) also evaluates fixed cutoffs.
 Recordings have a median timestamp step of one second.
 
 ## Measured overview

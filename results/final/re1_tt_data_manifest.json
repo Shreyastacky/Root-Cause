@@ -1,0 +1,1266 @@
+{
+  "repo_id": "phamquiluan/RCAEval",
+  "repo_type": "dataset",
+  "revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e",
+  "subset": "RE1-TT",
+  "download_method": "huggingface_hub.snapshot_download(token=False)",
+  "n_cases": 125,
+  "files": [
+    {
+      "path": "cases.parquet",
+      "bytes": 29500,
+      "sha256": "c49a288920dbba2e8e724679a14636d5c7eb2b45426bba14007ef79a6c0ab1bb"
+    },
+    {
+      "path": "re1tt_ts-auth-service_cpu_1/metrics.parquet",
+      "bytes": 596565,
+      "sha256": "15dd9821d1091e525429fd912411fc6202a1b386f284a06ac4ff8e8d5830e4f7"
+    },
+    {
+      "path": "re1tt_ts-auth-service_cpu_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1b922e31c96d959d595e695a827a7d04033df8d731b31ff6ec5b2958bbd751b1"
+    },
+    {
+      "path": "re1tt_ts-auth-service_cpu_2/metrics.parquet",
+      "bytes": 733457,
+      "sha256": "7fbee835ac5a4d998390ef541cb9ba52613f17bc274ce35c4a90d66c66970f3c"
+    },
+    {
+      "path": "re1tt_ts-auth-service_cpu_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "8fdf57c6e1c9ce7e7cf0f8e8a7d43e15a7809de8fb7a407bd05bd28512fa2ddb"
+    },
+    {
+      "path": "re1tt_ts-auth-service_cpu_3/metrics.parquet",
+      "bytes": 585299,
+      "sha256": "ca8afa9218cb7bb8df9cecb870ab556543e33fd58673946b106bc557a3dd8c2b"
+    },
+    {
+      "path": "re1tt_ts-auth-service_cpu_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "9bc8b68669a3734a812bef333236ad31348e3b3e5d61a2c40b3bb453c1429519"
+    },
+    {
+      "path": "re1tt_ts-auth-service_cpu_4/metrics.parquet",
+      "bytes": 528655,
+      "sha256": "e149ac6ccef9a7d8afb94e0ebb88264633b6c0de9970d6b2785a0267e69280d6"
+    },
+    {
+      "path": "re1tt_ts-auth-service_cpu_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "41a2c62959be69ab71e38c149246dd911d541c130ae1cda44ac7b66769165463"
+    },
+    {
+      "path": "re1tt_ts-auth-service_cpu_5/metrics.parquet",
+      "bytes": 522525,
+      "sha256": "4c500360daf3502fd69c776b55f44d32a7c17e208a73374d3f74617ea7162263"
+    },
+    {
+      "path": "re1tt_ts-auth-service_cpu_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "70f04be725e182888598f9892e02a31fc113dac8bd9d2db858d3758ba908a93e"
+    },
+    {
+      "path": "re1tt_ts-auth-service_delay_1/metrics.parquet",
+      "bytes": 583040,
+      "sha256": "6cc96bfd1d5aabf5d6cd1ec9307dfba53219adbe6de23a3d2959241037f26561"
+    },
+    {
+      "path": "re1tt_ts-auth-service_delay_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ecd422fc23bc5483ecb37e77fdecf3defd9a1c5c14d681703bcd6116bde668fa"
+    },
+    {
+      "path": "re1tt_ts-auth-service_delay_2/metrics.parquet",
+      "bytes": 601857,
+      "sha256": "009d251fb8abdc0a0981be8fa664272a02b2b7b58a9d1c2abae2b3f029d339be"
+    },
+    {
+      "path": "re1tt_ts-auth-service_delay_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f6e1355f83522bc620a6286531d82a42ecc8d855481dfc819724d6d66236bd8d"
+    },
+    {
+      "path": "re1tt_ts-auth-service_delay_3/metrics.parquet",
+      "bytes": 580427,
+      "sha256": "5ac9ca8266121dd18f0dc35a2d191158ad82f0946b2ef1bf597b012e6828e6ad"
+    },
+    {
+      "path": "re1tt_ts-auth-service_delay_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "715a883b6a02ca5ef86eec172169ef365a7849314bf2ff25ec777184d378c2f0"
+    },
+    {
+      "path": "re1tt_ts-auth-service_delay_4/metrics.parquet",
+      "bytes": 534154,
+      "sha256": "0f0c4c86ad26f42cdbb42303d6c9b0358334b88d62580d9e02c55c901564488b"
+    },
+    {
+      "path": "re1tt_ts-auth-service_delay_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "6217f911ba40b9cc22883a00ff8b82a48bae36e6d9ba006ca1224f28a7ce0ec4"
+    },
+    {
+      "path": "re1tt_ts-auth-service_delay_5/metrics.parquet",
+      "bytes": 525094,
+      "sha256": "306aeef913af5f6fe61ce3f38ef8328a126485c60dc2dd1ae5e2b76efb753c3d"
+    },
+    {
+      "path": "re1tt_ts-auth-service_delay_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "7a838d3f54129050b90492660cac90543951393187c15d3095cf8dd011fbafa4"
+    },
+    {
+      "path": "re1tt_ts-auth-service_disk_1/metrics.parquet",
+      "bytes": 568733,
+      "sha256": "87535733fbf2a64d632778d844a891e720e7fd19a8e4b9009272d380c2d6b843"
+    },
+    {
+      "path": "re1tt_ts-auth-service_disk_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "156b643d7b9d8ed552459c6bb6906ab99f4c6e9f66f9d84a1cbd8dd570de3c95"
+    },
+    {
+      "path": "re1tt_ts-auth-service_disk_2/metrics.parquet",
+      "bytes": 605212,
+      "sha256": "9e38d6248b6051b3713aac87fb8721766d8e89d3762b5d6a4e819a2189a1a109"
+    },
+    {
+      "path": "re1tt_ts-auth-service_disk_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "5955499b25aee2322296da5e3b841cacc44e8616819e7e919fb076ccd889637c"
+    },
+    {
+      "path": "re1tt_ts-auth-service_disk_3/metrics.parquet",
+      "bytes": 597335,
+      "sha256": "e835a81adeb4d2204dabc54ceb9b1efc1a23a93fd46257eabcdf82d3db58e08e"
+    },
+    {
+      "path": "re1tt_ts-auth-service_disk_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ed383e2a4870cf576e45b1aaa06bd98b2a066c0c8a8ac075eb0d7e87c9594c4c"
+    },
+    {
+      "path": "re1tt_ts-auth-service_disk_4/metrics.parquet",
+      "bytes": 631575,
+      "sha256": "8e10ea9ed9f5c7bfbe64a730244be0d4d97e80cca8a4fee6cf8b7bd8e2ebebf9"
+    },
+    {
+      "path": "re1tt_ts-auth-service_disk_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "371834f00c4dc3c0f35f10fc07852eafad9073a89569de39510013b20f881853"
+    },
+    {
+      "path": "re1tt_ts-auth-service_disk_5/metrics.parquet",
+      "bytes": 580107,
+      "sha256": "4ed006cac47c945961bdab53628e6e87ab5549789a3731913a7e224ee6d1f6f0"
+    },
+    {
+      "path": "re1tt_ts-auth-service_disk_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "5e88ea746f59cd45ebca150b593a731a28500ad6d629174e509ef622c44c8942"
+    },
+    {
+      "path": "re1tt_ts-auth-service_loss_1/metrics.parquet",
+      "bytes": 573614,
+      "sha256": "1d67720246c3cee812c2db22ff0b7bdae9ca3268769fc7337cc11a74d45fc9d5"
+    },
+    {
+      "path": "re1tt_ts-auth-service_loss_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "0abadec4fedba6a363ba907be566e92c451752fd5313807d027c9912db394918"
+    },
+    {
+      "path": "re1tt_ts-auth-service_loss_2/metrics.parquet",
+      "bytes": 577812,
+      "sha256": "370c6c9bb7cda6a4b1b40b30bf8bd6015893924d2c8ff33419556a2186a0f72d"
+    },
+    {
+      "path": "re1tt_ts-auth-service_loss_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "92cd74acf610ffdfa5793cb60662a83bac1dd794b3e4e7f28b7aaddcd619af95"
+    },
+    {
+      "path": "re1tt_ts-auth-service_loss_3/metrics.parquet",
+      "bytes": 605536,
+      "sha256": "5d88da99dc53ffe7f58d3d8ce3a539511e97667f9ac14aa40b95b9a070a3f5d5"
+    },
+    {
+      "path": "re1tt_ts-auth-service_loss_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "754d9c23b09aaf92202288a2dd53ec637d75db4238a6858454888598f94ef085"
+    },
+    {
+      "path": "re1tt_ts-auth-service_loss_4/metrics.parquet",
+      "bytes": 573011,
+      "sha256": "2c49d5f2db728daef4f18f7ad3ca7ef70297211524a4c15d83fb74c1559ab02f"
+    },
+    {
+      "path": "re1tt_ts-auth-service_loss_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4a1e5470d2c644c848933ed88b0b75f8871da13da505b06f29451c2cdc64cd75"
+    },
+    {
+      "path": "re1tt_ts-auth-service_loss_5/metrics.parquet",
+      "bytes": 549705,
+      "sha256": "66e49dff133dab99b1338282475a6aec47d10a42bf169c6c05373ae191ee52b0"
+    },
+    {
+      "path": "re1tt_ts-auth-service_loss_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "692a0c77f03e3eb879efbe526ed8cb224423083e7b0c5e0eca5badf4ad54f3eb"
+    },
+    {
+      "path": "re1tt_ts-auth-service_mem_1/metrics.parquet",
+      "bytes": 575522,
+      "sha256": "6b56991b20ce131b3da659f65810eb21ecdac4ebcb0cbf790f970332bd89ff90"
+    },
+    {
+      "path": "re1tt_ts-auth-service_mem_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d8cc4371ac10502474890c1729bad40b8c8bf7b936804b78f9d756cec3a7c085"
+    },
+    {
+      "path": "re1tt_ts-auth-service_mem_2/metrics.parquet",
+      "bytes": 531865,
+      "sha256": "ca19281fe70f0b5227ed293d4e27d4c9f51075c424db62269c956f4ee14496e3"
+    },
+    {
+      "path": "re1tt_ts-auth-service_mem_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ee783058759c76c11d3c83a517739096d2f938b19a8cf422b932be30f668cfb5"
+    },
+    {
+      "path": "re1tt_ts-auth-service_mem_3/metrics.parquet",
+      "bytes": 588105,
+      "sha256": "6b0b032a4c2edf7b8784823e1b5378903b5c321d5cfc806588bdc109b81b4520"
+    },
+    {
+      "path": "re1tt_ts-auth-service_mem_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f70cdae3bfc50384e1e2c09f980e57b7b231c6e7311a8bfab3b9a5577e827ea2"
+    },
+    {
+      "path": "re1tt_ts-auth-service_mem_4/metrics.parquet",
+      "bytes": 557782,
+      "sha256": "cbf43a719e82009fba52b7ece7907933f8b4116a13080bb5c7b0d7c384fdfd9f"
+    },
+    {
+      "path": "re1tt_ts-auth-service_mem_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "794108ae3b63ce0d9fe6f470b6c273c00fe4c33d961cb66dcd6d4a3b5a32f9bd"
+    },
+    {
+      "path": "re1tt_ts-auth-service_mem_5/metrics.parquet",
+      "bytes": 534206,
+      "sha256": "50002dfa4bce035f064501663a44b55b63760f0edc2f1abd19a4bbe6f728058c"
+    },
+    {
+      "path": "re1tt_ts-auth-service_mem_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "233035ab251175ba3e762c57eb8fb178b610e6e23a8847532a53e7b31eed710c"
+    },
+    {
+      "path": "re1tt_ts-order-service_cpu_1/metrics.parquet",
+      "bytes": 666836,
+      "sha256": "32907fb7e6aa0e8ca34315732cd58af83f60b0a6c69a0cd1c4654c9b4d1f4b51"
+    },
+    {
+      "path": "re1tt_ts-order-service_cpu_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "c7f341d19ed2319e52b8b942b7d4acb180d74ae5b7f766e20e077355965042ff"
+    },
+    {
+      "path": "re1tt_ts-order-service_cpu_2/metrics.parquet",
+      "bytes": 541977,
+      "sha256": "51f32b73feeb24c1c8a74b7fbb40dbbf5e716976caee4da968a76f5081e99013"
+    },
+    {
+      "path": "re1tt_ts-order-service_cpu_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "8c4787a5d37ee0511a55ec79b23e867ac1a7bb48cd3502529f5b73eb07ca6523"
+    },
+    {
+      "path": "re1tt_ts-order-service_cpu_3/metrics.parquet",
+      "bytes": 529889,
+      "sha256": "93977df491b98a3faeef2ec16dffed802c3a3afaf135c558173701fa0e81fb8d"
+    },
+    {
+      "path": "re1tt_ts-order-service_cpu_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "122ce6e74d578ba80fda66a17950dd0b670ac10827852c8c1bafe4036ea8f864"
+    },
+    {
+      "path": "re1tt_ts-order-service_cpu_4/metrics.parquet",
+      "bytes": 543962,
+      "sha256": "1550ccb8f7b82e9f84cf83a0f8570dc45a1d03c0b09f038939d4618e3f5571f2"
+    },
+    {
+      "path": "re1tt_ts-order-service_cpu_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "3809788e88fa90b76bb246b5e1c5964eac93b5ab47004b29fce6fa8f4b8621b3"
+    },
+    {
+      "path": "re1tt_ts-order-service_cpu_5/metrics.parquet",
+      "bytes": 559394,
+      "sha256": "dc02a574b28f34d9835106acd23ada8e54d10c796005680ebd4e024f422c62a4"
+    },
+    {
+      "path": "re1tt_ts-order-service_cpu_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "e632c088070687f094af7ceddd33b3e5b0108861f833b05b085bd6700e247299"
+    },
+    {
+      "path": "re1tt_ts-order-service_delay_1/metrics.parquet",
+      "bytes": 657824,
+      "sha256": "cfd5a216a535d43366f16557f443b0dacebd7f47ecda59fa8a8ae45b8792f211"
+    },
+    {
+      "path": "re1tt_ts-order-service_delay_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "fcdf1689b65838d6eedf2f25572f3ea71b09449fb9d97e829ed5fbce1445e181"
+    },
+    {
+      "path": "re1tt_ts-order-service_delay_2/metrics.parquet",
+      "bytes": 564882,
+      "sha256": "4250cd3807f58bd18d3cc77d107bc7955f133e8d96a90bfd80f1829fe716b30c"
+    },
+    {
+      "path": "re1tt_ts-order-service_delay_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "3f73428880de66fe45043ad1b551b9f37916edf153e75c264ef03ef3bf887695"
+    },
+    {
+      "path": "re1tt_ts-order-service_delay_3/metrics.parquet",
+      "bytes": 554989,
+      "sha256": "094e934afd89c58d1785e5714640c5c5a840d95f630c7b3c37f6dc62b940f50f"
+    },
+    {
+      "path": "re1tt_ts-order-service_delay_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "5db3be5688248e7fb90d23f6c36843e1f4b743561ef7a95da06db6e565cb0af9"
+    },
+    {
+      "path": "re1tt_ts-order-service_delay_4/metrics.parquet",
+      "bytes": 543430,
+      "sha256": "daf15dfef86c65df577b75f64fa79a5309d54df3af4d9fe5127ad04aea16c10c"
+    },
+    {
+      "path": "re1tt_ts-order-service_delay_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "189d11d0ca3a58e331d0152eeb171a59ff11a1e0d2dfc84a884533f583ef8131"
+    },
+    {
+      "path": "re1tt_ts-order-service_delay_5/metrics.parquet",
+      "bytes": 533343,
+      "sha256": "f2a5f3c6d084a896ad06752433aab45b5349a276f5b68e2496c7e60e57fa53ae"
+    },
+    {
+      "path": "re1tt_ts-order-service_delay_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "446a1acbd0cc7246634fe76ca62181757e81d93afe35525bcf0db5be33a6ee1c"
+    },
+    {
+      "path": "re1tt_ts-order-service_disk_1/metrics.parquet",
+      "bytes": 628744,
+      "sha256": "70fd10bcdd3bf4fb197659356ea4a786ea3650d33f327ca18ee00645af5977d1"
+    },
+    {
+      "path": "re1tt_ts-order-service_disk_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "e038afcaed7734ce093a6331bba4a248cbc6fd2b283905cfabacece19227ce8b"
+    },
+    {
+      "path": "re1tt_ts-order-service_disk_2/metrics.parquet",
+      "bytes": 597919,
+      "sha256": "45dd6352568b216717a016c5f0ff1cbd3d497a9a0050f302252956f3812fc5fd"
+    },
+    {
+      "path": "re1tt_ts-order-service_disk_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "cd14fee617b92253a44538df99692a23e8bd6b5c1461823d207466ba946bc5dc"
+    },
+    {
+      "path": "re1tt_ts-order-service_disk_3/metrics.parquet",
+      "bytes": 626572,
+      "sha256": "9ccad85e86117f4bdc0c3edd03a07b3ea6fccf5a3cbe8c09aa8d15e467dec209"
+    },
+    {
+      "path": "re1tt_ts-order-service_disk_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "7eb786aab51a8e695c98fd5ef6de70254e0bfab583262b109e7c6446c4277d7d"
+    },
+    {
+      "path": "re1tt_ts-order-service_disk_4/metrics.parquet",
+      "bytes": 584830,
+      "sha256": "2ad68550c781d67fe4299faa67c582a3a866248a77ba2ac800bc9b40e3f5aa03"
+    },
+    {
+      "path": "re1tt_ts-order-service_disk_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "88b898fb6a5908ea052434ab57201ea19a8fd6a116a0f66b802aa1fdf89f7178"
+    },
+    {
+      "path": "re1tt_ts-order-service_disk_5/metrics.parquet",
+      "bytes": 633217,
+      "sha256": "db4e4766959033df2726192ab09dfa0c36bd132060639a968c5266ba001ef525"
+    },
+    {
+      "path": "re1tt_ts-order-service_disk_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d8489db3c360d67c741e6c7083276837b568fd1d831a7cb7421001b223147362"
+    },
+    {
+      "path": "re1tt_ts-order-service_loss_1/metrics.parquet",
+      "bytes": 671685,
+      "sha256": "c0af907812f518891eb1d42ed677d0c8fb37fd0a8cac2ee1d71aa50cace0f0e2"
+    },
+    {
+      "path": "re1tt_ts-order-service_loss_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "3a9621fda20644dbe7922e4be58565fdc61548f5bfd890ef8e25c77bb7aee6b7"
+    },
+    {
+      "path": "re1tt_ts-order-service_loss_2/metrics.parquet",
+      "bytes": 604779,
+      "sha256": "b91a4b0a459a2e22738cfb78fb8856216b4b0303cd55466104ad672d66f8e281"
+    },
+    {
+      "path": "re1tt_ts-order-service_loss_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4c99f931be4351eb5430e37061609304a37697fe41f15c6a35e92a67d89f2d1c"
+    },
+    {
+      "path": "re1tt_ts-order-service_loss_3/metrics.parquet",
+      "bytes": 547831,
+      "sha256": "ead2bcebf2cc634ac443ed994afed1cd7517bd311d08f1e306637385ee3e714b"
+    },
+    {
+      "path": "re1tt_ts-order-service_loss_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "85b58b0591291be636fe423e5d8d8f3fa4e2f0e1bbf3f56af58c424ab122fafa"
+    },
+    {
+      "path": "re1tt_ts-order-service_loss_4/metrics.parquet",
+      "bytes": 578919,
+      "sha256": "4aa19089a0c55af8be1a114de460fd6bede3ede11634025a3bef2a4cfda0aa1b"
+    },
+    {
+      "path": "re1tt_ts-order-service_loss_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "07bd67f20cceeb9f35ce7662a637fdc74afdd346f6ad16f4bdc9deeb518a037e"
+    },
+    {
+      "path": "re1tt_ts-order-service_loss_5/metrics.parquet",
+      "bytes": 548306,
+      "sha256": "a30f2d5d3bedc77bc20df02532934cd435df474b93c59f6ab1d384e28b49aed6"
+    },
+    {
+      "path": "re1tt_ts-order-service_loss_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "dd96ec98415c03865528b65cd075a4f683637bb292270ad6357cfe1ae17e169b"
+    },
+    {
+      "path": "re1tt_ts-order-service_mem_1/metrics.parquet",
+      "bytes": 547749,
+      "sha256": "69b46d1a205f07e55182d29b0ca9097a873f6a64e0e2575dceac3d464b0d7e30"
+    },
+    {
+      "path": "re1tt_ts-order-service_mem_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "2f889059eac4fa8964eca6459b021db53d87cff66a8e586ac4525d4facdd5daa"
+    },
+    {
+      "path": "re1tt_ts-order-service_mem_2/metrics.parquet",
+      "bytes": 525357,
+      "sha256": "1762f02aeb975c9a1456a58fe0b3f741099507c91022a1c1f3fc091132b4f633"
+    },
+    {
+      "path": "re1tt_ts-order-service_mem_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "80e8ff31faccbde16a9e76ad92cc225b95d735d5fd176f6345f840c6f13656d3"
+    },
+    {
+      "path": "re1tt_ts-order-service_mem_3/metrics.parquet",
+      "bytes": 510996,
+      "sha256": "d98a39519578e6aafb49f66a49a10ef8c984682791cfc5c1c9650f33fa01cc15"
+    },
+    {
+      "path": "re1tt_ts-order-service_mem_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "daa5fd0bb5380a4f6335c5253f7738fdc4ff54a1647afedddc9321f99a913bf0"
+    },
+    {
+      "path": "re1tt_ts-order-service_mem_4/metrics.parquet",
+      "bytes": 544188,
+      "sha256": "6348eba3ea3f4013723f390998accac603fdd9d464001db969b2f36293e9bb37"
+    },
+    {
+      "path": "re1tt_ts-order-service_mem_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "fcedb92ec432c902216a693e226f940dea050ccbf8ccb9ed8c135ef5faacd1de"
+    },
+    {
+      "path": "re1tt_ts-order-service_mem_5/metrics.parquet",
+      "bytes": 548882,
+      "sha256": "a94ef4d370b16f4039f5330de27658bb6f7efe4ab9f225b54f6f7bc1208f91ee"
+    },
+    {
+      "path": "re1tt_ts-order-service_mem_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "82b5249a8b7931335491fe55ee241d898cc01501068d378f5ac32e3eb49f9dcb"
+    },
+    {
+      "path": "re1tt_ts-route-service_cpu_1/metrics.parquet",
+      "bytes": 664657,
+      "sha256": "c4b3453c4d67af7cd10845ce06798147ef75bbe33102e9642ffaf3043093d91e"
+    },
+    {
+      "path": "re1tt_ts-route-service_cpu_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "3ce372e2436547e954ce3538162fe83472e8c38e3cffeaa98946d14a466d04f2"
+    },
+    {
+      "path": "re1tt_ts-route-service_cpu_2/metrics.parquet",
+      "bytes": 578197,
+      "sha256": "fee2eb5c865b64aedbb7c0ee2514a6c19263be1b157de1dfdc27221bcff3bbfe"
+    },
+    {
+      "path": "re1tt_ts-route-service_cpu_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b69704fe76f8327f108c21db953c713a49860c8ed752e39cf32b02fa14de6dd0"
+    },
+    {
+      "path": "re1tt_ts-route-service_cpu_3/metrics.parquet",
+      "bytes": 613308,
+      "sha256": "c81558ece7f92a8e122f77d3b86da0be669f5f604ce12c0c0efbf13029cd3238"
+    },
+    {
+      "path": "re1tt_ts-route-service_cpu_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a9d9f685bf052a686bc0d44007689786de3e5baefeb91581a3e1635f2be07e15"
+    },
+    {
+      "path": "re1tt_ts-route-service_cpu_4/metrics.parquet",
+      "bytes": 586176,
+      "sha256": "defdc02f8c4787fa55720b32d3780f3fa505a758e4fa219179b6245529983069"
+    },
+    {
+      "path": "re1tt_ts-route-service_cpu_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "dc3ee47784fa22b464c18a8dd892a8cb6cc9d3ee3be006aaea80f8de53efb0c5"
+    },
+    {
+      "path": "re1tt_ts-route-service_cpu_5/metrics.parquet",
+      "bytes": 514688,
+      "sha256": "d2a190d1b9755d9e7aa68b70b862927958c8110477d4e3eba145a00e01b62fbe"
+    },
+    {
+      "path": "re1tt_ts-route-service_cpu_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "0b2b6fe0a8e8c338e94db509c6b7456e6b60a7310049b12ce697e94108f84563"
+    },
+    {
+      "path": "re1tt_ts-route-service_delay_1/metrics.parquet",
+      "bytes": 644377,
+      "sha256": "901873ef35701cdc38b5074fe4cf67d86573005d591f26ac4e9ce763b1033ff0"
+    },
+    {
+      "path": "re1tt_ts-route-service_delay_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1ec3f902c5218dcab451f15e442e816d958b061d19198450201d480c3935f0bf"
+    },
+    {
+      "path": "re1tt_ts-route-service_delay_2/metrics.parquet",
+      "bytes": 597500,
+      "sha256": "ec8a877ea79f893029af44b1ef74718c16bf5f5fb3185bab14b2b01990a8817e"
+    },
+    {
+      "path": "re1tt_ts-route-service_delay_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "466eab78c6181a803793a372ce7b4f7d2abcd861045be3cb5f3e7c44df823a6a"
+    },
+    {
+      "path": "re1tt_ts-route-service_delay_3/metrics.parquet",
+      "bytes": 643531,
+      "sha256": "e48107af1227ac36a145a7f6b679d6489110f29e040e50a5d6e62670f21ba13b"
+    },
+    {
+      "path": "re1tt_ts-route-service_delay_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f6b9fcda61e47be151cc70bfea2cc5ea49d3c4c8a8c612fd7fe17cc742fe124d"
+    },
+    {
+      "path": "re1tt_ts-route-service_delay_4/metrics.parquet",
+      "bytes": 549849,
+      "sha256": "afa6d9bad17a3351160c56403b814622284911d8a6024da015001f3bc2dae0e7"
+    },
+    {
+      "path": "re1tt_ts-route-service_delay_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d54497ef36e61d14b298186b1457bb8df9e7a5e4438f8686377316f15300801f"
+    },
+    {
+      "path": "re1tt_ts-route-service_delay_5/metrics.parquet",
+      "bytes": 542608,
+      "sha256": "286064b5df962c2d2d2baa309ac978065a9bc79e3da2ff73620dc3c1696975fe"
+    },
+    {
+      "path": "re1tt_ts-route-service_delay_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "455f506948f51c744f978e76965f446c67fcd9d2df597edd38c4ae2ba4229886"
+    },
+    {
+      "path": "re1tt_ts-route-service_disk_1/metrics.parquet",
+      "bytes": 604102,
+      "sha256": "052c7f9c906ebb414627011cb411856d2399ee4625922af8c803fcbfd4858f7a"
+    },
+    {
+      "path": "re1tt_ts-route-service_disk_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "99bd011009690207817a0b20892f5108d01949fe5f2e4b212aaedc8e3609ea18"
+    },
+    {
+      "path": "re1tt_ts-route-service_disk_2/metrics.parquet",
+      "bytes": 612097,
+      "sha256": "83e2d7f51065fe9eab39b3e4f2243bed864640b0a18157a074bdf3d8c4e39a1e"
+    },
+    {
+      "path": "re1tt_ts-route-service_disk_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "6cf7a5a581da942f3e75f62dec945021df3605d44022f81b9b87cf003a9689ec"
+    },
+    {
+      "path": "re1tt_ts-route-service_disk_3/metrics.parquet",
+      "bytes": 635395,
+      "sha256": "e83420419ad29a6f8416eaecb1cbd4324f98310ddc6b7f195889b357f8663ee3"
+    },
+    {
+      "path": "re1tt_ts-route-service_disk_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4ebe009bb6c4fc41e3d1df5d0453499562c7c257cba2a19b67d7ab6a7ff39c82"
+    },
+    {
+      "path": "re1tt_ts-route-service_disk_4/metrics.parquet",
+      "bytes": 580933,
+      "sha256": "f387316ec15fd4ebe11704cb9645b5d9f25fb598622568a78df8a0d5be0a3ac3"
+    },
+    {
+      "path": "re1tt_ts-route-service_disk_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a6b5d175a7f9195b9af17af6b242bc8be3dc994d33a24e50b5c16f7fa674960c"
+    },
+    {
+      "path": "re1tt_ts-route-service_disk_5/metrics.parquet",
+      "bytes": 616080,
+      "sha256": "1f4b4a8d40e9af2b76c9309f8291e4b92c1d0bb7e3ff4a90e4af0d608b8b02d9"
+    },
+    {
+      "path": "re1tt_ts-route-service_disk_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "8c57098c249ac566e3e64fad935431294f44f2799c7f6c800a2aec5392f1e9bb"
+    },
+    {
+      "path": "re1tt_ts-route-service_loss_1/metrics.parquet",
+      "bytes": 546554,
+      "sha256": "35a11c7a4155cc1939e00c84294fe2edd1af1517358bf9229f81ba57cfe580de"
+    },
+    {
+      "path": "re1tt_ts-route-service_loss_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "5eea3008f20b5124fd48feb69bd0726dc147e66268abf6fa0686e840149749bc"
+    },
+    {
+      "path": "re1tt_ts-route-service_loss_2/metrics.parquet",
+      "bytes": 633849,
+      "sha256": "442f5b701069728c2a0435c234cba75d83cb41ff8d1c044b38340c7c1783226f"
+    },
+    {
+      "path": "re1tt_ts-route-service_loss_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "e827ae602bebd445d970cc5ca5e512ae3e66a4f07331da993b675bac33eeb24b"
+    },
+    {
+      "path": "re1tt_ts-route-service_loss_3/metrics.parquet",
+      "bytes": 673531,
+      "sha256": "f7fdbf9442fa981d684041ca705211902e48dcab5de68ae6e727255178858fb0"
+    },
+    {
+      "path": "re1tt_ts-route-service_loss_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f9e19d90b68e39ae3a6bcf0898d06ae11b8b9b282e3a2784c286cc3102efe012"
+    },
+    {
+      "path": "re1tt_ts-route-service_loss_4/metrics.parquet",
+      "bytes": 579869,
+      "sha256": "4752e7e8a9d1b6c57e54116e54f6434a8c35b762a5886b43b15c33e02aadfa7d"
+    },
+    {
+      "path": "re1tt_ts-route-service_loss_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "412a6fe4d253842cbda3ed3c6a4d3c96fb94846c08fca6c27ee8c3a4db8f9e65"
+    },
+    {
+      "path": "re1tt_ts-route-service_loss_5/metrics.parquet",
+      "bytes": 541302,
+      "sha256": "3511d19d778035de7501fc360370846ac6d72f3749c56fba30471e3d53fe96a2"
+    },
+    {
+      "path": "re1tt_ts-route-service_loss_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "54a01ff6268f4ee9e9b3a9d2e89dcc54f5bf6c2f9de405ad06bb4efd13a33493"
+    },
+    {
+      "path": "re1tt_ts-route-service_mem_1/metrics.parquet",
+      "bytes": 531020,
+      "sha256": "b3ef572013947171a177725bd90e5368429fa448664acd52c10c6a98f69b4e25"
+    },
+    {
+      "path": "re1tt_ts-route-service_mem_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4da0cd855c21f6410e15f92ed943a9d3ff4aecedc23798e29a153d55596dd4d9"
+    },
+    {
+      "path": "re1tt_ts-route-service_mem_2/metrics.parquet",
+      "bytes": 576073,
+      "sha256": "2803811e37bd5c28bbe084c619c08853b3682e5a09d4cd8443fb424ade8ee8e6"
+    },
+    {
+      "path": "re1tt_ts-route-service_mem_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1056339c366540a6227898fa3d65b84520ee1d3dbf8fc44bad131a0ecc933ca3"
+    },
+    {
+      "path": "re1tt_ts-route-service_mem_3/metrics.parquet",
+      "bytes": 532887,
+      "sha256": "91eebb2db26e6978f570bd544e97729ccf7732fefb7fe848373dc1248b021a9c"
+    },
+    {
+      "path": "re1tt_ts-route-service_mem_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "e94feb6e9366496150f8421e9984c81414d08c9a68dde9685ed69a25b786c460"
+    },
+    {
+      "path": "re1tt_ts-route-service_mem_4/metrics.parquet",
+      "bytes": 541617,
+      "sha256": "d4345d2d6307f7c66b45a800a876ea16309b89c32d7e283573f2c862ba51f28e"
+    },
+    {
+      "path": "re1tt_ts-route-service_mem_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "09366af8d5690f4fa1ffd3251fe397bd12569456bd3922b2666275f79379ffc7"
+    },
+    {
+      "path": "re1tt_ts-route-service_mem_5/metrics.parquet",
+      "bytes": 517315,
+      "sha256": "0be19b50cece22da63bd1cad17af6427a4333557e648b449dcdf1ea94b73cc1f"
+    },
+    {
+      "path": "re1tt_ts-route-service_mem_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "daeb98596af60178aa39b83b0cb0a77448c6a449c8ad1d72d57c69fbb1e38129"
+    },
+    {
+      "path": "re1tt_ts-train-service_cpu_1/metrics.parquet",
+      "bytes": 681272,
+      "sha256": "c237af339a80b2b1bd6d5dcf2dfdb80fa866c7306ccc2838b0bd9550c0c36788"
+    },
+    {
+      "path": "re1tt_ts-train-service_cpu_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "10dec435a9a3801904d8394fe3d47e65cf2a4238d11cf2d54adf367dab053228"
+    },
+    {
+      "path": "re1tt_ts-train-service_cpu_2/metrics.parquet",
+      "bytes": 642399,
+      "sha256": "934f3e62c7b35fa2dccf049b7bc4136f77e17b8fe2cd547b5a056be94dbecdd5"
+    },
+    {
+      "path": "re1tt_ts-train-service_cpu_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "fea197fe896cc75af2d210f44221cc2bd998c099e5be47b6ae0b07f1cf00c962"
+    },
+    {
+      "path": "re1tt_ts-train-service_cpu_3/metrics.parquet",
+      "bytes": 616546,
+      "sha256": "1f8d8deeceafe919ce9fc70acbc8ee8f4dfeab45b80f99da4dcf42c0ca2cdefb"
+    },
+    {
+      "path": "re1tt_ts-train-service_cpu_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a932da34cc318ea2ed844f805a504d7522d8a009f3a37f8411150e5148b4eab5"
+    },
+    {
+      "path": "re1tt_ts-train-service_cpu_4/metrics.parquet",
+      "bytes": 559311,
+      "sha256": "d3d8969f5995da00c600d4c543003b772d25f571138ff207bdad28ff5e8b0f50"
+    },
+    {
+      "path": "re1tt_ts-train-service_cpu_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "235284a0204844a911c5a0b7086b461ab6d1e984d44f94af4f7f061d3757532d"
+    },
+    {
+      "path": "re1tt_ts-train-service_cpu_5/metrics.parquet",
+      "bytes": 600065,
+      "sha256": "0a0ecc2fbe4e5b03bb4803882d9de127ecde106ea455c1a711034840549fa84c"
+    },
+    {
+      "path": "re1tt_ts-train-service_cpu_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "6a1bfceae743272220f82e052ac0a214462c30b67ba57339414ac85d893fa420"
+    },
+    {
+      "path": "re1tt_ts-train-service_delay_1/metrics.parquet",
+      "bytes": 669976,
+      "sha256": "d102b95310edc4578496f6062d2ca1f51c9b69fd89da5fe45e8f96e19b89812b"
+    },
+    {
+      "path": "re1tt_ts-train-service_delay_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "c3c0bee30bf1e9d96e70418ee2b1e1172c76d4b0ea936bfabac3656a561c4317"
+    },
+    {
+      "path": "re1tt_ts-train-service_delay_2/metrics.parquet",
+      "bytes": 604095,
+      "sha256": "a8e62329ed545bf2fe59f8e7d609040af461d53082e9eac1bf79e81a4042b7af"
+    },
+    {
+      "path": "re1tt_ts-train-service_delay_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "638db67997766958b6eaefecdc0c763eb2ad56b82873453209a117c7281b11ef"
+    },
+    {
+      "path": "re1tt_ts-train-service_delay_3/metrics.parquet",
+      "bytes": 625058,
+      "sha256": "08d1b41a40841fee4d0d38111dedf44952d18e0c63aab3aaefd38e2169d164a0"
+    },
+    {
+      "path": "re1tt_ts-train-service_delay_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "7ae67b2dddee781295797ae54606a3e8e978608185514cb0ce5b52b50b4cc81b"
+    },
+    {
+      "path": "re1tt_ts-train-service_delay_4/metrics.parquet",
+      "bytes": 544194,
+      "sha256": "2362e3f8916441e150fa87ab55b57c5f3910536e443b8cc6054b9731e3aebc99"
+    },
+    {
+      "path": "re1tt_ts-train-service_delay_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "4bf80917383f2d4d63d2505f88c840377d3cd0d19897f62a66806e7d89939b3b"
+    },
+    {
+      "path": "re1tt_ts-train-service_delay_5/metrics.parquet",
+      "bytes": 514337,
+      "sha256": "bcbdc659597bc58fd9645190b7694e761f3e93b8033ce3cd08c62cbf02886a64"
+    },
+    {
+      "path": "re1tt_ts-train-service_delay_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "bc9ae6bf27e3d538ac010170aec7a226007692d8a9edbffb0da167c669792c66"
+    },
+    {
+      "path": "re1tt_ts-train-service_disk_1/metrics.parquet",
+      "bytes": 593708,
+      "sha256": "e049921f73f044089722ed9b2560d84f15fa4b5bd1ec9469b73ccda46efac003"
+    },
+    {
+      "path": "re1tt_ts-train-service_disk_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "c1570f855e69cc3da3285c702cf6a95f7a0e1880b43134293f8cc76de4b870b9"
+    },
+    {
+      "path": "re1tt_ts-train-service_disk_2/metrics.parquet",
+      "bytes": 578300,
+      "sha256": "5fb1aca0d361c6384683e8a3bb199a1e8e4346c2b25cafadb80b09fb08fcaae2"
+    },
+    {
+      "path": "re1tt_ts-train-service_disk_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "939affd0e4695479ac6287347aeb8545c6a39eba19a87b20351ed5e64d80f4ff"
+    },
+    {
+      "path": "re1tt_ts-train-service_disk_3/metrics.parquet",
+      "bytes": 605999,
+      "sha256": "3b5c71e3276e686437530920c05d77d58fbcf4f4f2cc3ca060109a2226921f5b"
+    },
+    {
+      "path": "re1tt_ts-train-service_disk_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1e8a17328c7d3dd5567a34daaf6f4a3ff1c1253f56d3649cb07b43c9c8408c94"
+    },
+    {
+      "path": "re1tt_ts-train-service_disk_4/metrics.parquet",
+      "bytes": 560959,
+      "sha256": "45ce199db92b0454a73f0a8c46fb3ac510dda2e229c541eef29c0866b92c35e6"
+    },
+    {
+      "path": "re1tt_ts-train-service_disk_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "462488c5f401dd5696448d68b1e0445d82ed581cd5dec9027525e8f0ad94be51"
+    },
+    {
+      "path": "re1tt_ts-train-service_disk_5/metrics.parquet",
+      "bytes": 583803,
+      "sha256": "5acd2f7e59358d5b4b5e79c71a2dafe8a5691aff297ec3c5144f04051728ee4e"
+    },
+    {
+      "path": "re1tt_ts-train-service_disk_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "5a279a420117b3c01947d0d4ba38b137bc905589c24f47058dd074860ece143f"
+    },
+    {
+      "path": "re1tt_ts-train-service_loss_1/metrics.parquet",
+      "bytes": 525690,
+      "sha256": "685100059b25b014d1742de2d9dc616aa50ac40b9dbf9665734de8925cf0d078"
+    },
+    {
+      "path": "re1tt_ts-train-service_loss_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "dbcfb780aec78a884d899f54deb15b162d56f4eae1116af32e4f97fc07fb4891"
+    },
+    {
+      "path": "re1tt_ts-train-service_loss_2/metrics.parquet",
+      "bytes": 581166,
+      "sha256": "caec0c86d9ff2cd426d4884dd0f993dc86c6e0df702c7aa5594b7cc5a77672c3"
+    },
+    {
+      "path": "re1tt_ts-train-service_loss_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "2bb51ef580c46bc06371ab4873b9d8d70ec67931bc64e1981bc61ccbfba04565"
+    },
+    {
+      "path": "re1tt_ts-train-service_loss_3/metrics.parquet",
+      "bytes": 657137,
+      "sha256": "45655e4ddd7fa57109a8da05526339b64753824a8873a2f679a7d70775bfcdd6"
+    },
+    {
+      "path": "re1tt_ts-train-service_loss_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "042555ced398958d12f725e0e0719044ed9cf484a2b2772b69b6659cef2d7d2c"
+    },
+    {
+      "path": "re1tt_ts-train-service_loss_4/metrics.parquet",
+      "bytes": 565680,
+      "sha256": "bfcee25c324d751d22298255450e220e52d1ab13e0f91f1160bdf10dbe2cc37c"
+    },
+    {
+      "path": "re1tt_ts-train-service_loss_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "33395de2fd0d795a97a75b6228cedc26e067d8f16177b380bd0b2959f45abbbc"
+    },
+    {
+      "path": "re1tt_ts-train-service_loss_5/metrics.parquet",
+      "bytes": 523524,
+      "sha256": "2c98b015618e8b95037182668636e5984559b7a702e2495018beeb7f39a848aa"
+    },
+    {
+      "path": "re1tt_ts-train-service_loss_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "91bfbb8ec1217f3e79eb731b6f9d76d5a127d3bc64c03c6b9107914b40362f03"
+    },
+    {
+      "path": "re1tt_ts-train-service_mem_1/metrics.parquet",
+      "bytes": 737689,
+      "sha256": "ea9c83da86cd2abf4e3dec49e42ec3a479e5e305414254b26b35474e3ed3d24f"
+    },
+    {
+      "path": "re1tt_ts-train-service_mem_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "fb7c421cd3d08721230fe47ef4593ce6024304b49cb6b17a4f806b64f8b662f5"
+    },
+    {
+      "path": "re1tt_ts-train-service_mem_2/metrics.parquet",
+      "bytes": 629137,
+      "sha256": "2c5dbc8cfa21cd41967006d619498a4b670d57644e238dbdee1dd70fd6808aaf"
+    },
+    {
+      "path": "re1tt_ts-train-service_mem_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "25b8774b6b7c527b871ac9757cfbd9757e4e8f34fc6a66b8ca901753d9e7d61e"
+    },
+    {
+      "path": "re1tt_ts-train-service_mem_3/metrics.parquet",
+      "bytes": 674107,
+      "sha256": "86468091192ea7a8660eec22623bcf1a53efa1b7f6ddd627143363b618947e37"
+    },
+    {
+      "path": "re1tt_ts-train-service_mem_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1e42d5592072ddf6f7d3982d63cb72aa4f4ac33964d19004cbdd08c8b5db1acb"
+    },
+    {
+      "path": "re1tt_ts-train-service_mem_4/metrics.parquet",
+      "bytes": 574355,
+      "sha256": "80c2891c82dd7a8a4a5e74c7e9b5e16e20185026d48610ddbb7a73fc7635bc47"
+    },
+    {
+      "path": "re1tt_ts-train-service_mem_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d614e388eb784160615e1f6b0fa5e0811018c7ea6022ef3d91ba57b931731fac"
+    },
+    {
+      "path": "re1tt_ts-train-service_mem_5/metrics.parquet",
+      "bytes": 551718,
+      "sha256": "22c5e7aae9e1833154f7e60d6a1c3c816d1707ad3d389d89daf1a7625880b901"
+    },
+    {
+      "path": "re1tt_ts-train-service_mem_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a4fe014e10b48e56f434e360a3474d4d14ed7ec7dfbdae76cb196de2ecd51dd5"
+    },
+    {
+      "path": "re1tt_ts-travel-service_cpu_1/metrics.parquet",
+      "bytes": 719613,
+      "sha256": "468339affda302be9d45535a0721677d5e2d87c67f5c5337c55c87c659b85977"
+    },
+    {
+      "path": "re1tt_ts-travel-service_cpu_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ce8ef62bcd9471afddc242ee450ae78b0e4b028a771d1a52cc2c50ca4269feb0"
+    },
+    {
+      "path": "re1tt_ts-travel-service_cpu_2/metrics.parquet",
+      "bytes": 582119,
+      "sha256": "9471404b6d184dfb64d3bf66681a5275edbabce01920cabc75b801f75228060e"
+    },
+    {
+      "path": "re1tt_ts-travel-service_cpu_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a190d297818b137cebbabc73a67f231df8ac0c474e5503ac20de79bdb7a8d92e"
+    },
+    {
+      "path": "re1tt_ts-travel-service_cpu_3/metrics.parquet",
+      "bytes": 626657,
+      "sha256": "760dbd766800850f67b95f5646df60b47ae4b63b6fbd09b146b3f785a56ed254"
+    },
+    {
+      "path": "re1tt_ts-travel-service_cpu_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a52b4c769f1eecbdd796e1dcca62c6aff3abf5c4ffae5d373952b0cf44d9cc6f"
+    },
+    {
+      "path": "re1tt_ts-travel-service_cpu_4/metrics.parquet",
+      "bytes": 555423,
+      "sha256": "f5d830d28290bde0027b7574e46f8a6f96ecd09140bb041db4339e74ac994cc2"
+    },
+    {
+      "path": "re1tt_ts-travel-service_cpu_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ce4273960c0aa117a30c5224b98ae37f7092e9352046c8331371627162c79148"
+    },
+    {
+      "path": "re1tt_ts-travel-service_cpu_5/metrics.parquet",
+      "bytes": 538256,
+      "sha256": "ca7f74e31e146c58a3d1abc5a8b1c21d7b3549e2d30888fc0cc42f0c9b19fc70"
+    },
+    {
+      "path": "re1tt_ts-travel-service_cpu_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "35f76dca5e83d01979d247c0ab65b968367723d7c36cdfe367ba511d2db0f0a2"
+    },
+    {
+      "path": "re1tt_ts-travel-service_delay_1/metrics.parquet",
+      "bytes": 635563,
+      "sha256": "fc40c835c09a384f00aa7cc49875cdd33f3869874fd52531a2d749ede42a5140"
+    },
+    {
+      "path": "re1tt_ts-travel-service_delay_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "2defb5ffd72955ca1b03390e75edf06f9c1a28ab6c4ea638df33d2ac76358199"
+    },
+    {
+      "path": "re1tt_ts-travel-service_delay_2/metrics.parquet",
+      "bytes": 521521,
+      "sha256": "bcee5c80dc8196098e5e215e4bf5a53e350430f7bf0dfefeaf6e511e200e3df1"
+    },
+    {
+      "path": "re1tt_ts-travel-service_delay_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "50f30128f1e0740d1061fa62e23f2bc3522701ad5991fb75c073df548810ddbc"
+    },
+    {
+      "path": "re1tt_ts-travel-service_delay_3/metrics.parquet",
+      "bytes": 570076,
+      "sha256": "51b88e858c3ea26a84eb5b36069a30a52bd6126d67748d40e9731fd23ca05c7a"
+    },
+    {
+      "path": "re1tt_ts-travel-service_delay_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "e4010bd41f12f038f42377817bfe14be77e6aea3dd71201fcd4d98850fbe4ff0"
+    },
+    {
+      "path": "re1tt_ts-travel-service_delay_4/metrics.parquet",
+      "bytes": 563074,
+      "sha256": "11779d906ad327f88a31db881810a2c910190bfd7d7af38f4e02024e4908003f"
+    },
+    {
+      "path": "re1tt_ts-travel-service_delay_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "8abc41bf9a4ac737e2c7e06ea803e01c62fb319e3b1e8cad8684d81755f97e5f"
+    },
+    {
+      "path": "re1tt_ts-travel-service_delay_5/metrics.parquet",
+      "bytes": 517840,
+      "sha256": "f60c20d78f3fd127feaee685b95bf15f65ab7e2dbf3326102c100e83bf9bd971"
+    },
+    {
+      "path": "re1tt_ts-travel-service_delay_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "277b97c6019379093b2ff110eab99623c66c1b059d3d15b9e9488fbf193f2ef1"
+    },
+    {
+      "path": "re1tt_ts-travel-service_disk_1/metrics.parquet",
+      "bytes": 597837,
+      "sha256": "24623fb75fbd9200195835bc4f2945524f0eb2157c6527f641229709d38f59f2"
+    },
+    {
+      "path": "re1tt_ts-travel-service_disk_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "0c40b8c00efc275a07ec762e8747758edead25e346a217e533067f4ff8b30a0c"
+    },
+    {
+      "path": "re1tt_ts-travel-service_disk_2/metrics.parquet",
+      "bytes": 602290,
+      "sha256": "7bd376364339411b79cf857346b9c5ae3cbc0698b11ccba3e455acdc075fe4aa"
+    },
+    {
+      "path": "re1tt_ts-travel-service_disk_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d38164282a2f76b161ac82efe7d61d89f0c18fae4752b2d388cd69aea6e84ac2"
+    },
+    {
+      "path": "re1tt_ts-travel-service_disk_3/metrics.parquet",
+      "bytes": 590984,
+      "sha256": "3152f9c9189dd8259f003419a944fd443b6044f5e10b088957596423a274c452"
+    },
+    {
+      "path": "re1tt_ts-travel-service_disk_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a46e92c4bd00e9fdea2d5d280af4759eecc9c48983b26ea2f24ad55bc55949ba"
+    },
+    {
+      "path": "re1tt_ts-travel-service_disk_4/metrics.parquet",
+      "bytes": 581848,
+      "sha256": "7455132617d7356092b4f2f9d3464a2445712ee929f074ac16caa81e75e83531"
+    },
+    {
+      "path": "re1tt_ts-travel-service_disk_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f18bd67ec5be1f323d5f824944f1a6152a5fd46f06bf2f5d988638daf6675544"
+    },
+    {
+      "path": "re1tt_ts-travel-service_disk_5/metrics.parquet",
+      "bytes": 600476,
+      "sha256": "0900c088d7c540b7976dfe1c3d9ee27fee0bc5a9dd90b500eb6d5e7c0b3043eb"
+    },
+    {
+      "path": "re1tt_ts-travel-service_disk_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ca07068303d5c32d207050308b504b75a2f503e352b4b0910b7f096164b4f06c"
+    },
+    {
+      "path": "re1tt_ts-travel-service_loss_1/metrics.parquet",
+      "bytes": 646651,
+      "sha256": "ec76a741d79534ac1e0a29c3c0e3fab5bdef5d8593821088791d5a4fd45cd20a"
+    },
+    {
+      "path": "re1tt_ts-travel-service_loss_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "dd6f8c6595368ba714ac9d0139e37ced78d270473cf30a2363adcc20a1503e11"
+    },
+    {
+      "path": "re1tt_ts-travel-service_loss_2/metrics.parquet",
+      "bytes": 513959,
+      "sha256": "90ca37dd02a45c29e40844f2d6372029054d01286f46aa1792490d67616c9a8b"
+    },
+    {
+      "path": "re1tt_ts-travel-service_loss_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "53c6ecda8703417ec99eb042485f25a0b594345bbfe2245408deca6e2200c5ad"
+    },
+    {
+      "path": "re1tt_ts-travel-service_loss_3/metrics.parquet",
+      "bytes": 576862,
+      "sha256": "71665e08e347405f8668e992b823572f9f290a97e4c9e641dc0650778ba994fc"
+    },
+    {
+      "path": "re1tt_ts-travel-service_loss_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "54d97ea18ed26bccdd6a966d9c41a32b5436045c2bd38f95e4228d74427c7766"
+    },
+    {
+      "path": "re1tt_ts-travel-service_loss_4/metrics.parquet",
+      "bytes": 585216,
+      "sha256": "c0e7faf56ce88fa2d469dbe6c75d7d6f4cccaad978661740b85bbf3ea31970d0"
+    },
+    {
+      "path": "re1tt_ts-travel-service_loss_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "76f1bf8158bc710da6e24453acac210af35795d8078ae5379d743dd6f233ffeb"
+    },
+    {
+      "path": "re1tt_ts-travel-service_loss_5/metrics.parquet",
+      "bytes": 545693,
+      "sha256": "3ac986bd7641c91a62864a4c6382598d6ef69a8dd7de8bfb0c065c5a41b56384"
+    },
+    {
+      "path": "re1tt_ts-travel-service_loss_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "6893b36cc7466f2b0bc0cb48ab2896915a7d3e00b2ad72e5fa972a0e0a6ffac1"
+    },
+    {
+      "path": "re1tt_ts-travel-service_mem_1/metrics.parquet",
+      "bytes": 707615,
+      "sha256": "339bf8e89ac6da6f7854f11d344a71cb35de54fd237d903ee7052253b1964efb"
+    },
+    {
+      "path": "re1tt_ts-travel-service_mem_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "0999d87e9cf92f2940b1ef3c4666261fbcba118d76cf21d439fb48b6f48a6e86"
+    },
+    {
+      "path": "re1tt_ts-travel-service_mem_2/metrics.parquet",
+      "bytes": 527974,
+      "sha256": "e1f26376d322cf7649bed4780c06355fdd1f60bc7347284578c20f5307e3d6d9"
+    },
+    {
+      "path": "re1tt_ts-travel-service_mem_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a1519929886f17aa9b91993ab948c187984516349bb74bf112753294f72b72b9"
+    },
+    {
+      "path": "re1tt_ts-travel-service_mem_3/metrics.parquet",
+      "bytes": 525731,
+      "sha256": "c2c3f202aa9334877325e55388876f92117cac7c4defa0e19706b86f9f75a20b"
+    },
+    {
+      "path": "re1tt_ts-travel-service_mem_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "3a41e8ea116be3bf35575551c244637d5f8218bb35f4345c04b67bff2c487347"
+    },
+    {
+      "path": "re1tt_ts-travel-service_mem_4/metrics.parquet",
+      "bytes": 533647,
+      "sha256": "bfe2dea8cfdd011d3f614b331a11fd63291dd4a3d072eebe0440d4c5e23abc4c"
+    },
+    {
+      "path": "re1tt_ts-travel-service_mem_4/inject_time.txt",
+      "bytes": 10,
+      "sha256": "091977b0b36fdf798909a37719308cfdbfc6543f5a5adf8b6ed6e57967ebf1c1"
+    },
+    {
+      "path": "re1tt_ts-travel-service_mem_5/metrics.parquet",
+      "bytes": 669315,
+      "sha256": "b5b0ab534b2f407532e9c78d7f1ca86c326d92bbdb8991f7014283396bec0d77"
+    },
+    {
+      "path": "re1tt_ts-travel-service_mem_5/inject_time.txt",
+      "bytes": 10,
+      "sha256": "5f385f5e598a292c50b0692ac7a3cd41f586b16b614cbf03714c8165434a82c4"
+    }
+  ],
+  "total_bytes": 73162423
+}

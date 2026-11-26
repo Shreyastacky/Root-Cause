@@ -1,5 +1,6 @@
 .venv/
 data/raw/
+data/holdout/
 __pycache__/
 *.py[cod]
 *.egg-info/

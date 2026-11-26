@@ -4,13 +4,127 @@ import json
 from pathlib import Path
 import textwrap
 
+import matplotlib
 import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def add_observation_section(readme, results):
+    observation = results / 'observation'
+    windows = pd.read_csv(observation / 'windows/summary.csv').query(
+        "scope == 'overall' and evaluation_set == 'common_recordings' and method == 'random_forest'"
+    ).set_index('observation')
+    transfer = pd.read_csv(observation / 'transfer/summary.csv').query(
+        "scope == 'overall' and evaluation_set == 'all_cases'"
+    ).set_index('method')
+    forest = transfer.loc['random_forest']
+    reserved = len(json.loads((observation / 'reservation.json').read_text())['case_ids'])
+    section = f"""## Observation windows and Sock Shop transfer
+
+- On **{int(windows.loc['full', 'n_cases'])} evaluable Online Boutique cases**, the Random Forest reached
+  **{windows.loc['60', 'AC@1']:.2%} AC@1** with 60 seconds of post-injection telemetry, **{windows.loc['180', 'AC@1']:.2%}** at
+  180 seconds, **{windows.loc['300', 'AC@1']:.2%}** at 300 seconds, and **{windows.loc['full', 'AC@1']:.2%}** with the full record.
+  The forest was refitted with the same grouped folds at each cutoff.
+- On **{int(forest['n_cases'])} Sock Shop cases**, the forest trained only on Online Boutique
+  reached **{forest['AC@1']:.2%} AC@1** and **{forest['AC@3']:.0%} AC@3** with full recordings. Median/MAD
+  with top-three metric aggregation reached **{transfer.loc['mad_top3_mean', 'AC@1']:.2%} AC@1**, and the
+  nonconstant z-score reached **{transfer.loc['zscore_nonconst', 'AC@1']:.2%}**.
+- **Train Ticket ({reserved} cases)** is [reserved](results/observation/reservation.json)
+  for a later evaluation. Only its index metadata was read.
+
+See the [protocol](docs/OBSERVATION_PROTOCOL.md) and
+[results and reproduction commands](docs/OBSERVATION_RESULTS.md) for the
+denominators, fault-level scores, and limitations.
+
+"""
+    readme = readme.replace('## Original heuristic results', section + '## Original heuristic results')
+    readme = readme.replace(
+        'project establishes a reproducible dataset audit and **two evaluated heuristic\n'
+        'baselines**, plus a **supervised Random Forest evaluated with scenario-grouped cross-validation**. '
+        'A temporal encoder and graph neural network remain future work.',
+        'project establishes a reproducible dataset audit, statistical baselines, and a\n'
+        '**Random Forest evaluated with scenario-grouped cross-validation and transfer\n'
+        'from Online Boutique to Sock Shop**.',
+    )
+    readme = readme.replace("fault type. Only this subset's metrics and injection times were downloaded.",
+                            'fault type, for the original experiments.')
+    readme = readme.replace('Downloaded data/index files:', 'RE1-OB data/index files:')
+    readme = readme.replace('The supervised stage above adds grouped train/test folds, but no cross-system generalization or deployment result.',
+                            'The original supervised experiment used grouped folds within Online Boutique.')
+    before, _, remainder = readme.partition('## Next steps\n')
+    _, _, after = remainder.partition('## Citation\n')
+    return before + """## Next steps
+
+1. Freeze the first-minute cutoff, features, model, and evaluation rules
+   before opening the reserved Train Ticket recordings.
+2. Run the same comparison on Train Ticket and report all cases and failures.
+3. Study how localization changes when an alert supplies the fault start time.
+
+## Citation
+""" + after
+
+
+def add_first_minute_section(readme, slides, results):
+    transfer = pd.read_csv(results / 'observation/transfer_60s/summary.csv').query(
+        "scope == 'overall' and evaluation_set == 'all_cases'"
+    ).set_index('method')
+    forest = transfer.loc['random_forest']
+    baseline = transfer.loc['zscore_nonconst']
+    mad = transfer.loc['mad_top3_mean']
+    count = int(forest['n_cases'])
+    forest_hits = round(count * forest['AC@1'])
+    baseline_hits = round(count * baseline['AC@1'])
+    mad_hits = round(count * mad['AC@1'])
+    section = f"""## Compare methods in the first minute
+
+All methods use the before-fault history and the first 60 seconds after the
+supplied fault time. On Sock Shop, the forest trained only on Online Boutique
+ranked the correct service first in **{forest_hits}/{count} cases ({forest['AC@1']:.2%})**.
+The nonconstant z-score got **{baseline_hits}/{count} ({baseline['AC@1']:.2%})**, and the top-three
+median/MAD baseline got **{mad_hits}/{count} ({mad['AC@1']:.2%})**.
+
+See the [first-minute scores and fault breakdown](docs/OBSERVATION_RESULTS.md).
+Run `python scripts/show_case.py re1ob_adservice_cpu_3` to trace one case from
+raw measurements to features and its saved ranking.
+
+"""
+    intro = ("Start with the [project plan](docs/PROJECT_PLAN.md) and the\n"
+             "[teacher walkthrough](docs/TEACHER_WALKTHROUGH.md) for the current review.\n"
+             "The PowerPoint files in `presentation/` cover the October Online Boutique\n"
+             "milestone. Use the [updated slide outline](docs/slide_outline.md) for Sock Shop.\n\n")
+    readme = readme.replace('## Current progress', intro + '## Current progress', 1)
+    readme = readme.replace('## Original heuristic results', section + '## Original heuristic results')
+    slides = slides.replace(
+        '- A temporal encoder and GNN remain later experiments, not implemented methods.',
+        '- Each service gets one numeric score. Sort the scores to decide where to look first.',
+    )
+    slides, _, _ = slides.partition('## 7.')
+    slides += f"""## 7. Does it transfer in the first minute?
+
+- Train the same forest on Online Boutique and score {count} Sock Shop incidents.
+- Every method uses the known fault time, the available before history, and the first 60 seconds after it.
+- First place on Sock Shop: forest {forest_hits}/{count}, z-score {baseline_hits}/{count}, median/MAD {mad_hits}/{count}.
+- The correct service appears in the forest's top three in {round(count * forest['AC@3'])}/{count} cases.
+- This is a second application within the same benchmark and fault families.
+
+**Table:** [First-minute transfer scores](OBSERVATION_RESULTS.md).
+
+## 8. Walk through one success and one failure
+
+- CPU stress in `adservice`: calculate its mean shift, show the six CPU features, and reveal its first-place rank.
+- Packet loss in `productcatalogservice`: both methods rank `checkoutservice` first and the annotated root fourth.
+- The benchmark supplies the fault time and one annotated root per incident.
+- Train Ticket stays reserved for a test after freezing the evaluation settings.
+
+**Demo:** [Teacher walkthrough](TEACHER_WALKTHROUGH.md).
+"""
+    return readme, slides
+
+
 def main():
+    matplotlib.use('Agg')
     results = ROOT / 'results'
     summary = pd.read_csv(results / 'zscore_summary.csv')
     strong = pd.read_csv(results / 'zscore_nonconst_summary.csv')
@@ -364,9 +478,23 @@ Do not copy published accuracy numbers into our results table.
     if (results / 'robustness/summary.csv').exists():
         from rca.robustness_report import update_project_reports as update_robustness
         readme, slides = update_robustness(readme, slides)
+    if all((results / 'observation' / study / 'summary.csv').exists() for study in ('windows', 'transfer')):
+        readme = add_observation_section(readme, results)
+    if (results / 'observation/transfer_60s/summary.csv').exists():
+        readme, slides = add_first_minute_section(readme, slides, results)
+    if (results / 'final/summary.csv').exists():
+        # The final deck and its speaker outline have their own classroom sequence.
+        final_intro = (ROOT / 'docs/FINAL_README.md').read_text(encoding='utf-8').replace('](../', '](')
+        readme = final_intro + '\n\n' + readme[readme.index('## Current progress'):]
+        readme = readme.replace('## Current progress', '## Earlier milestone results', 1)
+        readme = readme.replace('is [reserved]', 'was [reserved]')
+        start = readme.index('## Next steps')
+        end = readme.index('## Citation', start)
+        readme = readme[:start] + readme[end:]
+    else:
+        (ROOT / 'docs/slide_outline.md').write_text(textwrap.dedent(slides), encoding='utf-8')
     (ROOT / 'README.md').write_text(textwrap.dedent(readme), encoding='utf-8')
-    (ROOT / 'docs/slide_outline.md').write_text(textwrap.dedent(slides), encoding='utf-8')
-    print('Updated README.md and docs/slide_outline.md from saved results.')
+    print('Updated project documentation from saved results.')
 
 
 if __name__ == '__main__':

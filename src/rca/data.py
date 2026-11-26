@@ -21,16 +21,16 @@ class Case:
     system: str
 
 
-def list_cases(data_dir: Path | str = DEFAULT_DATA_DIR) -> list[Case]:
-    """Select RE1-OB from the official index, never from a guessed directory list."""
+def list_cases(data_dir: Path | str = DEFAULT_DATA_DIR, *, subset: str = "RE1-OB") -> list[Case]:
+    """Select cases by subset from the official index."""
     data_dir = Path(data_dir)
     index_file = data_dir / "cases.parquet"
     if not index_file.is_file():
         raise FileNotFoundError("Run python -m rca.download to obtain cases.parquet first.")
     index = pd.read_parquet(index_file)
-    selected = index.loc[index["dataset"].eq("RE1-OB")].sort_values("case")
+    selected = index.loc[index["dataset"].eq(subset)].sort_values("case")
     if selected.empty or selected["case"].duplicated().any():
-        raise ValueError("No unambiguous RE1-OB cases in the official index.")
+        raise ValueError(f"No unambiguous {subset} cases in the official index.")
     cases = []
     for row in selected.itertuples(index=False):
         directory = data_dir / row.case
