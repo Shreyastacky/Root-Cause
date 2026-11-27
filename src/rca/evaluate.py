@@ -36,7 +36,7 @@ def run_evaluation(data_dir: Path | str = DEFAULT_DATA_DIR,
                      "true_root": root, "predicted_ranking": json.dumps(ranking),
                      "rank_of_true_root": rank, "n_candidates": len(service_names(metrics)),
                      "status": status, "error": error})
-    # Other loading/prediction errors stop the run; no silently omitted cases.
+    # Other loading/prediction errors stop the run; no case is dropped.
     per_case = pd.DataFrame(rows)
     summary = summarize(per_case)
     results_dir = Path(results_dir)

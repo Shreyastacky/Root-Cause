@@ -62,7 +62,7 @@ hashes, training IDs, test IDs and feature schema. Make no model or aggregation
 choices from the transfer scores. This is transfer to one other application
 within RCAEval under the same fault families and known injection times.
 
-The [first-minute follow-up](PROJECT_PLAN.md) repeats transfer with both the
+The first-minute follow-up repeats transfer with both the
 Online Boutique training windows and Sock Shop test windows clipped to 60
 seconds. The same methods, features, candidate policy, and denominators apply.
 This compares methods at the same cutoff on a previously studied application.

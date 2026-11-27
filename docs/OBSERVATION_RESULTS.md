@@ -1,7 +1,7 @@
 # Observation windows and Sock Shop transfer results
 
 These measurements predate the final application test. The subsequent
-[final evaluation](TEACHER_WALKTHROUGH.md) used the reserved Train Ticket cases.
+[final evaluation](FINAL_PROTOCOL.md) used the reserved Train Ticket cases.
 
 The [fixed protocol](OBSERVATION_PROTOCOL.md) compares four service rankers
 using RCAEval metrics and known injection times. AC@1 is the fraction of
@@ -66,7 +66,7 @@ comparison within the same benchmark suite and fault families.
 
 ## Sock Shop transfer using the first minute
 
-The [first-minute comparison](PROJECT_PLAN.md) fits the fixed forest on Online
+The first-minute comparison fits the fixed forest on Online
 Boutique using the first 60 seconds after the fault and scores every method on
 the same window in Sock Shop. All 125 Sock Shop cases have usable windows.
 Each method can also use the complete pre-fault history.
@@ -110,7 +110,6 @@ With the pinned project environment and Online Boutique data already set up:
 .\.venv\Scripts\python.exe -m rca.observation transfer
 .\.venv\Scripts\python.exe -m rca.observation transfer --seconds 60
 .\.venv\Scripts\python.exe scripts/verify_observation.py
-.\.venv\Scripts\python.exe scripts/build_reports.py
 ```
 
 The verifier independently checks observation boundaries, recomputes the

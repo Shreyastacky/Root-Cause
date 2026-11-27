@@ -102,8 +102,8 @@ Annotated roots are `adservice`, `cartservice`, `checkoutservice`,
 Keep **every observed prefix** as a candidate rather than restricting candidates
 to these five known roots. Prefixes include infrastructure-like names (`main`,
 `redis`, `PassthroughCluster`) and unexpected names such as `carts`, `catalogue`,
-`front-end`, and `orders` in source recordings. These names are preserved and
-reported, not silently reinterpreted or removed. Twenty observed prefixes does
+`front-end`, and `orders` in source recordings. These names are kept
+as they appear in the data. Twenty observed prefixes does
 not mean the application has twenty verified architectural microservices.
 
 ## Two cases cannot be scored as supplied
@@ -113,8 +113,8 @@ not mean the application has twenty verified architectural microservices.
 | `re1ob_currencyservice_loss_1` | 16933142 | 1693313863-1693314583 | 0 / 721 |
 | `re1ob_productcatalogservice_cpu_3` | 1685373255 | 1685371737-1685371799 | 63 / 0 |
 
-The official index and text files agree on these values. We do not guess corrected
-times, extrapolate missing observations, or fabricate rankings. `load_case` still
+The official index and text files agree on these values. We do not try to correct
+the times or fill in the missing rows. `load_case` still
 returns these cases for auditing. The ranker rejects their insufficient windows.
 The evaluator records `status=invalid_window`, an empty ranking, and infinity
 for root rank. The `all_cases` summary counts them as misses in a denominator of

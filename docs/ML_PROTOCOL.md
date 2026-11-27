@@ -14,7 +14,7 @@ Docker, Kubernetes, or fault injection is introduced.
 
 This dataset was already explored while developing the statistical baselines.
 The following split provides out-of-fold predictions for a fixed learned model;
-it does not create a pristine, previously untouched final test set. Results are
+it does not create an untouched final test set. Results are
 exploratory within one application, not cross-system or causal evidence.
 
 ## Prediction unit and labels

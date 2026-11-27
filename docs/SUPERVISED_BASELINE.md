@@ -106,8 +106,7 @@ establish causation or prove generalization.
 
 The fixed learned model improved top-one ranking on this grouped experiment.
 However, RE1-OB was previously explored while constructing the heuristics.
-This is exploratory cross-validation within one application, not a pristine
-untouched test or cross-system result. There are only 25 scenario groups.
+This is exploratory cross-validation within one application, not a untouched test or cross-system result. There are only 25 scenario groups.
 Schema/availability patterns and recording regimes may act as shortcuts even
 without service names. No causal, online-detection, production, or GNN claim is made.
 
@@ -120,7 +119,6 @@ selection. Verify dependency topology before introducing a graph model.
 ```powershell
 .\.venv\Scripts\python.exe -m rca.supervised
 .\.venv\Scripts\python.exe scripts/execute_notebooks.py 03_supervised.ipynb
-.\.venv\Scripts\python.exe scripts/build_reports.py
 .\.venv\Scripts\python.exe scripts/verify_project.py
 ```
 

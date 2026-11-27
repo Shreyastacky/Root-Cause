@@ -14,7 +14,7 @@ def main():
     code = lambda text: nbf.v4.new_code_cell(dedent(text).strip())
     notebook = nbf.v4.new_notebook(cells=[
         md("""
-        # 04 — Does the model generalize, or recognize measurement patterns?
+        # 04: Does the model generalize, or recognize measurement patterns?
 
         The previous forest used 48 features and scenario-grouped CV. Before
         adding complexity, we test two feature ablations and a harder split.

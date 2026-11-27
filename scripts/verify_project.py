@@ -102,17 +102,11 @@ def main():
             if not (path.parent / target).exists():
                 missing_links.append(f'{path.name}: {target}')
     assert not missing_links, missing_links
-    outline = (ROOT / 'docs/slide_outline.md').read_text(encoding='utf-8')
-    slides = re.split(r'^## \d+\.', outline, flags=re.MULTILINE)[1:]
-    assert len(slides) == 8
-    for slide in slides:
-        count = len(re.findall(r'^- ', slide, flags=re.MULTILINE))
-        assert 3 <= count <= 5, count
     report = {'status': 'passed', 'hashed_data_files': len(manifest['files']),
               'indexed_cases_checked': len(selected), 'rankings_independently_recomputed': n_recomputed,
               'invalid_window_cases': int(saved['status'].ne('ok').sum()),
               'summary_rows_independently_checked': summary_rows, 'notebooks': notebooks,
-              'slides_checked': len(slides), 'missing_local_links': missing_links}
+              'missing_local_links': missing_links}
     if (results / 'supervised/split_manifest.json').exists():
         from verify_supervised import verify_supervised
         report['supervised'] = verify_supervised()

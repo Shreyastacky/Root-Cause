@@ -112,7 +112,7 @@ All **125 supplied incidents**, counting the two invalid windows as misses:
 All fault families and repetitions rooted at the named service are absent from
 that fold's training incidents. The service can still appear as a negative
 candidate in those training incidents. This is not a wholly unseen service or
-application test. Pool incident ranks for the main score; do not silently average
+application test. Pool incident ranks for the main score; do not average
 the five percentages with their slightly different denominators.
 
 ### Paired changes from the original forest
@@ -166,7 +166,6 @@ the new forests and recalculates the saved scores, rankings and summaries.
 
 ```powershell
 .\\.venv\\Scripts\\python.exe scripts/execute_notebooks.py 04_robustness.ipynb
-.\\.venv\\Scripts\\python.exe scripts/build_reports.py
 .\\.venv\\Scripts\\python.exe scripts/verify_project.py
 ```
 
@@ -208,7 +207,7 @@ and [executed notebook](notebooks/04_robustness.ipynb) ([HTML](results/04_robust
     readme = readme.replace("## Supervised verification", "## Supervised and robustness verification")
     readme += ("\nThe robustness verifier independently refits all 15 additional forests, checks "
                "feature subsets and root-service isolation, and reproduces candidate scores and metrics.\n")
-    slides = re.sub(r"## 7\..*?(?=## 8\.)", f"""## 7. Robustness audit — feature shortcuts and new fault locations
+    slides = re.sub(r"## 7\..*?(?=## 8\.)", f"""## 7. Robustness audit: feature shortcuts and new fault locations
 
 - Availability only: AC@1={rows.loc['availability_only', 'AC@1']:.2%}; behavior only: {rows.loc['behavior_only', 'AC@1']:.2%}, using the original scenario folds and fixed forest parameters.
 - Full features, with every incident rooted at the test service excluded from training: AC@1={rows.loc['held_out_root', 'AC@1']:.2%} on 123 evaluable incidents.

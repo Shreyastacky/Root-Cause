@@ -12,9 +12,8 @@ numbers from different papers are not directly comparable to our experiment.
 | Eadro (ICSE 2023) | Jointly learns anomaly detection and root cause localization using metrics, logs, traces, and service dependencies. | Illustrates how a broader task can combine several telemetry sources with anomaly detection. | [Paper](https://arxiv.org/abs/2302.05092) |
 | RCAEval (WWW Companion 2025) | Supplies annotated microservice failure datasets and a reproducible RCA evaluation framework. | Source of the data; our current task ranks services rather than individual metrics. | [Paper](https://arxiv.org/abs/2412.17015), [official repository](https://github.com/phamquiluan/RCAEval) |
 
-The BARO entry is based on the title and official RCAEval reference; its full
-publisher page was not accessible during setup. We do not claim a full-paper
-reproduction of any of these methods.
+The BARO entry is based on its title and the RCAEval reference, since we could
+not get the full paper. We have not reproduced any of these methods ourselves.
 
 ## Scope of the current project
 
@@ -22,5 +21,5 @@ The current study compares a service-level Random Forest and statistical
 baselines using recorded metrics and supplied fault times. It tests held-out
 scenarios in Online Boutique and transfer to Sock Shop, including a matched
 first-minute comparison. A separate application, Train Ticket, is reserved
-for evaluation in the original plan. The completed [final evaluation](TEACHER_WALKTHROUGH.md)
+for evaluation in the original plan. The completed [final evaluation](FINAL_PROTOCOL.md)
 uses its 125 incidents under the fixed settings.

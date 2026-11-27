@@ -158,8 +158,7 @@ establish causation or prove generalization.
 
 The fixed learned model improved top-one ranking on this grouped experiment.
 However, RE1-OB was previously explored while constructing the heuristics.
-This is exploratory cross-validation within one application, not a pristine
-untouched test or cross-system result. There are only 25 scenario groups.
+This is exploratory cross-validation within one application, not a untouched test or cross-system result. There are only 25 scenario groups.
 Schema/availability patterns and recording regimes may act as shortcuts even
 without service names. No causal, online-detection, production, or GNN claim is made.
 
@@ -172,7 +171,6 @@ selection. Verify dependency topology before introducing a graph model.
 ```powershell
 .\\.venv\\Scripts\\python.exe -m rca.supervised
 .\\.venv\\Scripts\\python.exe scripts/execute_notebooks.py 03_supervised.ipynb
-.\\.venv\\Scripts\\python.exe scripts/build_reports.py
 .\\.venv\\Scripts\\python.exe scripts/verify_project.py
 ```
 
@@ -209,8 +207,7 @@ service-change features, excluding names and labels. Its scores are out-of-fold.
 
 Primary denominator: **123 evaluable incidents**. With invalid cases included as
 misses, Random Forest AC@1 is **{conservative['AC@1']:.2%}** over 125 cases.
-This is exploratory within-application CV on already-explored data, not a pristine
-final test. Fold AC@1 ranges from {low:.0%} to {high:.0%}; the model does not improve every
+This is exploratory within-application CV on already-explored data, not a final test. Fold AC@1 ranges from {low:.0%} to {high:.0%}; the model does not improve every
 ranking metric. See the [full supervised report](docs/SUPERVISED_BASELINE.md),
 [fixed protocol](docs/ML_PROTOCOL.md), and [executed third notebook](notebooks/03_supervised.ipynb).
 
@@ -233,7 +230,7 @@ ranking metric. See the [full supervised report](docs/SUPERVISED_BASELINE.md),
     readme += (f"\n## Supervised verification\n\nAll {len(execution)} notebooks have saved executed outputs. "
                f"The supervised split records {manifest['n_scenario_groups']} scenario groups and {manifest['n_service_rows']} candidate rows. "
                "The verification script checks fold isolation, source/data hashes, candidate scores and saved rankings, and reproduces the forests.\n")
-    slides = re.sub(r"## 3\..*?(?=## 4\.)", """## 3. ML method — learn combinations of service changes
+    slides = re.sub(r"## 3\..*?(?=## 4\.)", """## 3. ML method: learn combinations of service changes
 
 - Completed: a Random Forest classifier scores root versus non-root candidates.
 - Inputs: 48 fixed features describing per-metric changes, variability, availability and onset.
@@ -244,13 +241,13 @@ ranking metric. See the [full supervised report](docs/SUPERVISED_BASELINE.md),
 **Visual:** feature extraction → forest trained on other scenario groups → held-out service ranking.
 
 """, slides, flags=re.DOTALL)
-    slides = re.sub(r"## 6\..*?(?=## 7\.)", f"""## 6. Grouped evaluation — first trained baseline
+    slides = re.sub(r"## 6\..*?(?=## 7\.)", f"""## 6. Grouped evaluation: first trained baseline
 
 - Fixed five-fold GroupKFold: all repetitions of each root/fault scenario stay together; {manifest['n_scenario_groups']} groups.
 - Primary comparison on {int(row['n_cases'])} evaluable incidents: Random Forest AC@1={row['AC@1']:.2%}, AC@3={row['AC@3']:.2%}, Avg@5={row['Avg@5']:.2%}; stronger heuristic AC@1={reference['AC@1']:.2%}.
 - All 125 supplied incidents, invalid cases counted as misses: forest AC@1={conservative['AC@1']:.2%}.
 - Fold AC@1 varies from {low:.0%} to {high:.0%}; packet-loss failures remain. The forest's AC@5 is slightly worse than the stronger heuristic.
-- This is exploratory within-application CV on previously explored data, not cross-system or pristine final-test performance.
+- This is exploratory within-application CV on previously explored data, not cross-system or final-test performance.
 
 **Figure:** `results/supervised/fig_grouped_cv.png`.
 **Tables:** `results/supervised/summary.csv`, `results/supervised/fold_summary.csv`.

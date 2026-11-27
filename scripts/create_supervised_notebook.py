@@ -26,7 +26,7 @@ def main():
         We preserve the original baselines and raw data. This notebook reruns the
         five grouped folds specified in [ML_PROTOCOL.md](../docs/ML_PROTOCOL.md).
         The dataset has already been explored, so this is exploratory within-system
-        cross-validation, not a pristine final test or cross-system result.
+        cross-validation, not a final test or cross-system result.
         """),
         code("""
         from pathlib import Path
